@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FK Joias | Joias em ouro 18k</title>
+    <meta
+      name="description"
+      content="Compra, venda e confecção de joias em ouro 18k, com modelagem 3D e certificado de garantia vitalícia."
+    />
+    <!-- Prévia de proposta: fica fora do Google até a versão oficial. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FK Joias | Joias em ouro 18k" />
+    <meta
+      property="og:description"
+      content="Peças prontas, joias sob encomenda com modelagem 3D e compra de ouro. Certificado de garantia vitalícia."
+    />
+    <meta property="og:image" content="https://7jotadev.github.io/previas/fk-joias/og.jpg" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='25 17 96 80'%3E%3Crect x='25' y='17' width='96' height='80' rx='12' fill='%23000'/%3E%3Cpath d='M63 41H73V88H63Z' fill='%23f4f4f4'/%3E%3Cpath d='M49 25H97L113 41L73 89L33 41Z' fill='none' stroke='%23000' stroke-width='5.6'/%3E%3Cpath d='M49 25H97L113 41L73 89L33 41Z' fill='none' stroke='%23e5b33b' stroke-width='3'/%3E%3Crect x='38.4' y='28.4' width='36.2' height='14.2' fill='%23000'/%3E%3Cpath d='M40 30H73V41H40ZM63 40H73V45H63Z' fill='%23f4f4f4'/%3E%3Cpath d='M45 45H79L87 30H96L88 45V56L97 70H86L77 56H48L45 52Z' fill='%23e5b33b' stroke='%23000' stroke-width='3.2' paint-order='stroke'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Jost';
+        src: url('fonts/jost.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Michroma';
+        src: url('fonts/michroma.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      :root {
+        --preto: #000;
+        --grafite: #121110;
+        --grafite-2: #1d1b19;
+        --ouro: #e5b33b;
+        --ouro-claro: #f3cf6e;
+        --ouro-texto: #8a6410;
+        --branco: #fff;
+        --gelo: #f5f5f4;
+        --linha-clara: #e4e0d8;
+        --texto-claro: #f2f0ec;
+        --texto-claro-2: #b9b2a6;
+        --texto-escuro: #141210;
+        --texto-escuro-2: #5b554e;
+        --sans: 'Jost', 'Futura', system-ui, sans-serif;
+        --logo: 'Michroma', 'Jost', sans-serif;
+        --largura: 72rem;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--preto);
+        color: var(--texto-claro);
+        font-family: var(--sans);
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      svg {
+        display: block;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: var(--sans);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ouro);
+        outline-offset: 3px;
+      }
+
+      .claro :focus-visible,
+      .faixa-ouro :focus-visible {
+        outline-color: var(--preto);
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--largura);
+        margin-inline: auto;
+        padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+      }
+
+      .pular {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        padding: 0.6rem 1rem;
+        background: var(--ouro);
+        color: var(--preto);
+        z-index: 20;
+      }
+
+      .pular:focus {
+        top: 1rem;
+      }
+
+      /* Faixa da prévia */
+      .previa {
+        background: var(--grafite-2);
+        color: var(--texto-claro-2);
+        font-size: 0.85rem;
+        text-align: center;
+        padding: 0.5rem 1rem;
+      }
+
+      /* Marca */
+      .marca {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+
+      .marca svg {
+        width: 3rem;
+        height: auto;
+      }
+
+      .marca-texto {
+        font-family: var(--logo);
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+        color: var(--ouro);
+        white-space: nowrap;
+      }
+
+      /* Topo */
+      .topo {
+        border-bottom: 1px solid rgba(229, 179, 59, 0.2);
+      }
+
+      .topo .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        min-height: 4.75rem;
+      }
+
+      .menu {
+        display: flex;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.97rem;
+      }
+
+      .menu a {
+        text-decoration: none;
+        color: var(--texto-claro-2);
+      }
+
+      .menu a:hover {
+        color: var(--ouro);
+      }
+
+      /* Botões */
+      .botao {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0.8rem 1.5rem;
+        border: 0;
+        border-radius: 2px;
+        font-family: var(--sans);
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+      }
+
+      .botao-ouro {
+        background: var(--ouro);
+        color: var(--preto);
+      }
+
+      .botao-ouro:hover {
+        background: var(--ouro-claro);
+      }
+
+      .botao-linha {
+        border: 1px solid rgba(229, 179, 59, 0.55);
+        color: var(--ouro);
+      }
+
+      .botao-linha:hover {
+        border-color: var(--ouro);
+        color: var(--ouro-claro);
+      }
+
+      .botao-preto {
+        background: var(--preto);
+        color: var(--branco);
+      }
+
+      .botao-preto:hover {
+        background: var(--grafite-2);
+      }
+
+      .topo .botao {
+        min-height: 2.6rem;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.95rem;
+        white-space: nowrap;
+      }
+
+      .botoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+
+      /* Abertura */
+      .abertura .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: clamp(2.5rem, 6vw, 5rem);
+        padding-block: clamp(3.5rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem);
+      }
+
+      .abertura h1 {
+        font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+        color: var(--branco);
+        max-width: 15ch;
+      }
+
+      .abertura .apoio {
+        margin-top: 1.5rem;
+        max-width: 46ch;
+        color: var(--texto-claro-2);
+        font-size: 1.125rem;
+      }
+
+      .abertura .botoes {
+        margin-top: 2.25rem;
+      }
+
+      .logo-grande {
+        display: grid;
+        justify-items: center;
+        gap: 1.4rem;
+        margin: 0;
+        padding: clamp(1rem, 3vw, 2rem);
+        background: radial-gradient(circle at 50% 42%, rgba(229, 179, 59, 0.14), transparent 62%);
+      }
+
+      .logo-grande svg {
+        width: min(100%, 25rem);
+        height: auto;
+      }
+
+      .logo-grande .marca-texto {
+        font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+        letter-spacing: 0.12em;
+      }
+
+      /* Desenho do contorno do diamante, uma vez, ao abrir a página */
+      .logo-grande .contorno {
+        stroke-dasharray: 260;
+        stroke-dashoffset: 260;
+        animation: desenhar 1.4s ease-out 0.2s forwards;
+      }
+
+      .logo-grande .letra {
+        opacity: 0;
+        animation: aparecer 0.6s ease-out forwards;
+      }
+
+      .logo-grande .letra-f {
+        animation-delay: 1.1s;
+      }
+
+      .logo-grande .letra-k {
+        animation-delay: 1.35s;
+      }
+
+      @keyframes desenhar {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes aparecer {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Seções */
+      .secao {
+        padding-block: clamp(4rem, 9vw, 6.5rem);
+      }
+
+      .secao h2 {
+        font-size: clamp(1.9rem, 4vw, 2.9rem);
+        max-width: 20ch;
+      }
+
+      .secao .intro {
+        margin-top: 1rem;
+        max-width: 52ch;
+        font-size: 1.1rem;
+      }
+
+      .escuro h2 {
+        color: var(--branco);
+      }
+
+      .escuro .intro {
+        color: var(--texto-claro-2);
+      }
+
+      .claro {
+        background: var(--branco);
+        color: var(--texto-escuro);
+      }
+
+      .claro .intro {
+        color: var(--texto-escuro-2);
+      }
+
+      /* Destaques, como no Instagram */
+      .destaques {
+        padding-top: clamp(1rem, 3vw, 2rem);
+        border-bottom: 1px solid rgba(229, 179, 59, 0.15);
+      }
+
+      .bolinhas {
+        display: flex;
+        gap: clamp(1.1rem, 3vw, 2.2rem);
+        margin: 2.25rem 0 0;
+        padding: 0.25rem 0 0.75rem;
+        list-style: none;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+
+      .bolinhas::-webkit-scrollbar {
+        display: none;
+      }
+
+      .bolinhas li {
+        scroll-snap-align: start;
+        flex: none;
+      }
+
+      .bolinha {
+        display: grid;
+        justify-items: center;
+        gap: 0.6rem;
+        width: 6.5rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--texto-claro);
+        font-family: var(--sans);
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+
+      .bolinha-anel {
+        display: grid;
+        place-items: center;
+        width: 5.5rem;
+        height: 5.5rem;
+        padding: 3px;
+        border-radius: 50%;
+        background: conic-gradient(from 200deg, #a8781c, #f3cf6e, #e5b33b, #a8781c, #f3cf6e, #a8781c);
+        transition: transform 0.2s;
+      }
+
+      .bolinha-foto {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        border: 3px solid var(--preto);
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 35%, #2a2620, var(--grafite));
+        overflow: hidden;
+      }
+
+      .bolinha-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .bolinha-foto svg {
+        width: 58%;
+        height: auto;
+        stroke: var(--ouro);
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .bolinha:hover .bolinha-anel {
+        transform: scale(1.04);
+      }
+
+      /* Visualizador dos destaques */
+      .stories {
+        width: min(26rem, 100vw);
+        height: min(46rem, 100dvh);
+        max-width: 100vw;
+        max-height: 100dvh;
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: var(--grafite);
+        color: var(--texto-claro);
+        overflow: hidden;
+      }
+
+      .stories::backdrop {
+        background: rgba(0, 0, 0, 0.85);
+      }
+
+      .stories-corpo {
+        position: relative;
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        height: 100%;
+      }
+
+      .stories-barras {
+        display: flex;
+        gap: 4px;
+        padding: 0.75rem 0.75rem 0;
+      }
+
+      .stories-barras span {
+        flex: 1;
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.25);
+        overflow: hidden;
+      }
+
+      .stories-barras span::after {
+        content: '';
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--branco);
+      }
+
+      .stories-barras .vista::after {
+        width: 100%;
+      }
+
+      .stories-barras .atual::after {
+        animation: encher 5s linear forwards;
+      }
+
+      @keyframes encher {
+        to {
+          width: 100%;
+        }
+      }
+
+      .stories-topo {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.7rem 0.75rem;
+      }
+
+      .stories-topo .mini {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--preto);
+        display: grid;
+        place-items: center;
+      }
+
+      .stories-topo .mini svg {
+        width: 1.5rem;
+        height: auto;
+      }
+
+      .stories-titulo {
+        flex: 1;
+        font-weight: 500;
+      }
+
+      .stories-fechar {
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 0;
+        background: none;
+        color: var(--branco);
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .stories-palco {
+        display: grid;
+        place-items: center;
+        margin: 0 0.75rem;
+        border-radius: 6px;
+        background: radial-gradient(circle at 50% 40%, #2c2721, #0c0b0a 75%);
+        overflow: hidden;
+      }
+
+      .stories-palco img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .stories-vazio {
+        display: grid;
+        justify-items: center;
+        gap: 1rem;
+        padding: 2rem;
+        text-align: center;
+        color: var(--texto-claro-2);
+        font-size: 0.95rem;
+      }
+
+      .stories-vazio svg {
+        width: 7rem;
+        height: auto;
+        stroke: var(--ouro);
+        fill: none;
+        stroke-width: 1.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .stories-legenda {
+        padding: 0.9rem 1rem 1.1rem;
+        font-size: 0.98rem;
+        min-height: 3.5rem;
+      }
+
+      .stories-toque {
+        position: absolute;
+        top: 4.5rem;
+        bottom: 4.5rem;
+        width: 40%;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        z-index: 1;
+      }
+
+      .stories-toque.anterior {
+        left: 0;
+      }
+
+      .stories-toque.proximo {
+        right: 0;
+      }
+
+      /* Peças */
+      .vitrine {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 3rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .vitrine li {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        justify-items: center;
+        gap: 1.1rem;
+        aspect-ratio: 4 / 5;
+        padding: 1.75rem 1rem 1.5rem;
+        border: 1px solid var(--linha-clara);
+        background: var(--gelo);
+      }
+
+      .vitrine svg {
+        align-self: center;
+        width: min(9rem, 88%);
+        height: auto;
+        stroke: #a87a1e;
+        fill: none;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .vitrine h3 {
+        font-size: 1.15rem;
+        text-align: center;
+      }
+
+      .link-texto {
+        display: inline-block;
+        margin-top: 2rem;
+        color: var(--ouro-texto);
+        font-weight: 500;
+        text-underline-offset: 0.3em;
+        text-decoration-thickness: 1px;
+      }
+
+      .link-texto:hover {
+        color: var(--texto-escuro);
+      }
+
+      /* Sob encomenda */
+      .encomenda .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: start;
+      }
+
+      .passos {
+        counter-reset: passo;
+        margin: 2.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 1.8rem;
+      }
+
+      .passos li {
+        counter-increment: passo;
+        display: grid;
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+        column-gap: 1rem;
+      }
+
+      .passos li::before {
+        content: counter(passo);
+        grid-row: span 2;
+        font-family: var(--logo);
+        font-size: 1.6rem;
+        line-height: 1.1;
+        color: var(--ouro);
+      }
+
+      .passos h3 {
+        font-size: 1.3rem;
+        line-height: 1.25;
+        color: var(--branco);
+      }
+
+      .passos p {
+        margin-top: 0.3rem;
+        color: var(--texto-claro-2);
+        max-width: 48ch;
+      }
+
+      .modelo-3d {
+        position: sticky;
+        top: 2rem;
+        margin: 0;
+      }
+
+      .modelo-3d svg {
+        width: 100%;
+        height: auto;
+      }
+
+      .modelo-3d figcaption {
+        margin-top: 0.75rem;
+        color: var(--texto-claro-2);
+        font-size: 0.95rem;
+        max-width: 36ch;
+      }
+
+      /* Compra de ouro */
+      .faixa-ouro {
+        background: var(--ouro);
+        color: var(--preto);
+      }
+
+      .faixa-ouro h2 {
+        color: var(--preto);
+      }
+
+      .faixa-ouro .intro {
+        color: #3b2c08;
+      }
+
+      .compra .container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      /* Garantia */
+      .garantia .container {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: center;
+      }
+
+      .certificado {
+        padding: clamp(1.75rem, 4vw, 2.75rem);
+        background:
+          repeating-radial-gradient(circle at 50% 120%, rgba(168, 122, 30, 0.07) 0 1px, transparent 1px 7px),
+          #fffefb;
+        border: 1px solid var(--ouro);
+        box-shadow:
+          inset 0 0 0 6px #fffefb,
+          inset 0 0 0 7px rgba(168, 122, 30, 0.5);
+        color: var(--texto-escuro);
+      }
+
+      .certificado .titulo-cert {
+        font-size: clamp(1.4rem, 3vw, 1.85rem);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      .certificado dl {
+        margin: 1.5rem 0 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.6rem 1.5rem;
+        font-size: 0.98rem;
+      }
+
+      .certificado dt {
+        color: var(--texto-escuro-2);
+      }
+
+      .certificado dd {
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .certificado .assinatura {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2.2rem;
+      }
+
+      .certificado .linha {
+        flex: 1;
+        border-top: 1px solid rgba(20, 18, 16, 0.45);
+        padding-top: 0.4rem;
+        font-size: 0.85rem;
+        color: var(--texto-escuro-2);
+      }
+
+      .selo {
+        width: 3.6rem;
+        height: 3.6rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--preto);
+      }
+
+      .selo svg {
+        width: 2.5rem;
+        height: auto;
+      }
+
+      /* Convite final */
+      .convite .botoes {
+        margin-top: 2.25rem;
+      }
+
+      /* Rodapé */
+      .rodape {
+        border-top: 1px solid rgba(229, 179, 59, 0.25);
+        color: var(--texto-claro-2);
+        font-size: 0.95rem;
+        padding-block: 2.75rem;
+      }
+
+      .rodape .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem 3rem;
+      }
+
+      .rodape p + p {
+        margin-top: 0.3rem;
+      }
+
+      .rodape a {
+        color: var(--ouro);
+        text-underline-offset: 0.25em;
+      }
+
+      /* Telas menores */
+      @media (max-width: 960px) {
+        .menu {
+          display: none;
+        }
+
+        .vitrine {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .encomenda .container,
+        .garantia .container {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .modelo-3d {
+          position: static;
+          max-width: 28rem;
+        }
+
+        .garantia .certificado {
+          order: 1;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .abertura .container {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .logo-grande {
+          order: -1;
+          justify-items: start;
+          padding: 0;
+          background: none;
+        }
+
+        .logo-grande svg {
+          width: 9rem;
+        }
+
+        .logo-grande .marca-texto {
+          display: none;
+        }
+
+        .topo .marca-texto {
+          font-size: 0.8rem;
+        }
+
+        .topo .marca svg {
+          width: 2.4rem;
+        }
+
+        .topo .botao {
+          padding: 0.5rem 0.85rem;
+          font-size: 0.9rem;
+        }
+
+        .bolinhas {
+          gap: 0.9rem;
+          margin-inline: -1.25rem;
+          padding-inline: 1.25rem;
+          scroll-padding-inline: 1.25rem;
+        }
+
+        .bolinha {
+          width: 5.3rem;
+          font-size: 0.85rem;
+        }
+
+        .bolinha-anel {
+          width: 4.9rem;
+          height: 4.9rem;
+        }
+
+        .vitrine {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+        }
+
+        .vitrine li:last-child {
+          grid-column: span 2;
+          aspect-ratio: auto;
+          grid-template-rows: auto auto;
+          padding-block: 1.75rem;
+        }
+
+        .vitrine li:last-child svg {
+          width: 6rem;
+        }
+
+        .botoes .botao {
+          flex: 1 1 100%;
+        }
+
+        .stories {
+          width: 100vw;
+          height: 100dvh;
+          border-radius: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .logo-grande .contorno,
+        .logo-grande .letra {
+          animation: none;
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+
+        .stories-barras .atual::after {
+          animation: none;
+          width: 100%;
+        }
+
+        .botao,
+        .bolinha-anel {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="marca-fk" viewBox="29 21 88 72"><path d="M63 41H73V88H63Z" fill="#f4f4f4" /><path d="M49 25H97L113 41L73 89L33 41Z" fill="none" stroke="#000" stroke-width="5.6" /><path d="M49 25H97L113 41L73 89L33 41Z" fill="none" stroke="#e5b33b" stroke-width="2.4" /><rect x="38.4" y="28.4" width="36.2" height="14.2" fill="#000" /><path d="M40 30H73V41H40ZM63 40H73V45H63Z" fill="#f4f4f4" /><path d="M45 45H79L87 30H96L88 45V56L97 70H86L77 56H48L45 52Z" fill="#e5b33b" stroke="#000" stroke-width="3.2" paint-order="stroke" /></symbol>
+        <symbol id="i-corrente" viewBox="0 0 120 120">
+          <path d="M20 22c6 30 18 52 40 60 22-8 34-30 40-60" stroke-dasharray="0.1 6.2" stroke-width="5" />
+          <ellipse cx="60" cy="88" rx="5" ry="7" />
+          <path d="M60 95v4" />
+        </symbol>
+        <symbol id="i-anel" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="72" rx="34" ry="13" />
+          <ellipse cx="60" cy="70" rx="27" ry="9" />
+          <path d="M26 72v6c0 7 15 13 34 13s34-6 34-13v-6" />
+          <path d="M50 44h20l6 8-16 14-16-14z" />
+          <path d="M44 52h32M54 44l-4 8 10 14 10-14-4-8" opacity="0.7" />
+        </symbol>
+        <symbol id="i-brinco" viewBox="0 0 120 120">
+          <path d="M40 24v10" />
+          <circle cx="40" cy="58" r="22" />
+          <circle cx="40" cy="58" r="17" opacity="0.5" />
+          <path d="M82 24v14" />
+          <circle cx="82" cy="44" r="5" />
+          <path d="M82 49c-9 12-9 24 0 34 9-10 9-22 0-34z" />
+        </symbol>
+        <symbol id="i-pingente" viewBox="0 0 120 120">
+          <path d="M24 14c8 26 20 40 36 46 16-6 28-20 36-46" stroke-dasharray="0.1 5" stroke-width="3.6" />
+          <circle cx="60" cy="64" r="4" />
+          <path d="M60 68c-16 14-16 32 0 42 16-10 16-28 0-42z" />
+          <path d="M60 76c-8 9-8 21 0 27" opacity="0.55" />
+        </symbol>
+        <symbol id="i-pulseira" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="62" rx="42" ry="24" />
+          <ellipse cx="60" cy="62" rx="42" ry="24" stroke-dasharray="0.1 7" stroke-width="5" />
+          <rect x="52" y="34" width="16" height="10" rx="3" />
+        </symbol>
+        <symbol id="i-3d" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="60" rx="40" ry="16" />
+          <ellipse cx="60" cy="68" rx="40" ry="16" />
+          <path d="M20 60v8M100 60v8M36 47v8M84 47v8M60 44v8M36 73v8M84 73v8M60 76v8" opacity="0.7" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <p class="previa">Prévia do novo site, feita por João Abdon para a FK Joias.</p>
+
+    <header class="topo">
+      <div class="container">
+        <a class="marca" href="#conteudo" aria-label="FK Joias, início">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><use href="#marca-fk" /></svg>
+          <span class="marca-texto">FK JOIAS</span>
+        </a>
+        <nav aria-label="Seções do site">
+          <ul class="menu">
+            <li><a href="#clientes">Clientes</a></li>
+            <li><a href="#pecas">Peças</a></li>
+            <li><a href="#encomenda">Sob encomenda</a></li>
+            <li><a href="#garantia">Garantia</a></li>
+          </ul>
+        </nav>
+        <a class="botao botao-ouro" href="https://ig.me/m/fkjoias750" target="_blank" rel="noopener">Pedir orçamento</a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="abertura escuro" aria-labelledby="titulo-abertura">
+        <div class="container">
+          <div>
+            <h1 id="titulo-abertura">Joias em ouro 18k, prontas ou feitas do zero para você.</h1>
+            <p class="apoio">
+              A FK Joias vende, compra e confecciona joias em ouro 18k (750). Na peça sob encomenda,
+              você aprova o modelo em 3D antes de ela ir para o ouro, e toda joia sai com certificado
+              de garantia vitalícia.
+            </p>
+            <div class="botoes">
+              <a class="botao botao-ouro" href="https://ig.me/m/fkjoias750" target="_blank" rel="noopener">Pedir orçamento</a>
+              <a class="botao botao-linha" href="https://www.instagram.com/fkjoias750/" target="_blank" rel="noopener">Ver peças no Instagram</a>
+            </div>
+          </div>
+
+          <figure class="logo-grande" aria-hidden="true">
+            <svg viewBox="29 21 88 72"><path class="letra letra-f" d="M63 41H73V88H63Z" fill="#f4f4f4" /><path class="contorno" d="M49 25H97L113 41L73 89L33 41Z" fill="none" stroke="#000" stroke-width="5.6" /><path class="contorno" d="M49 25H97L113 41L73 89L33 41Z" fill="none" stroke="#e5b33b" stroke-width="2.4" /><rect x="38.4" y="28.4" width="36.2" height="14.2" fill="#000" /><path class="letra letra-f" d="M40 30H73V41H40ZM63 40H73V45H63Z" fill="#f4f4f4" /><path class="letra letra-k" d="M45 45H79L87 30H96L88 45V56L97 70H86L77 56H48L45 52Z" fill="#e5b33b" stroke="#000" stroke-width="3.2" paint-order="stroke" /></svg>
+            <span class="marca-texto">FK JOIAS</span>
+          </figure>
+        </div>
+      </section>
+
+      <section id="clientes" class="secao destaques escuro" aria-labelledby="titulo-clientes">
+        <div class="container">
+          <h2 id="titulo-clientes">Quem já usa FK</h2>
+          <p class="intro">Toque numa bolinha para ver as joias nos clientes, como nos destaques do Instagram.</p>
+          <ul class="bolinhas" id="bolinhas"></ul>
+        </div>
+      </section>
+
+      <section id="pecas" class="secao pecas claro" aria-labelledby="titulo-pecas">
+        <div class="container">
+          <h2 id="titulo-pecas">Peças em ouro 18k</h2>
+          <p class="intro">
+            Correntes, anéis, alianças, brincos, pingentes e pulseiras. As peças disponíveis mudam
+            sempre, e as novidades aparecem primeiro no Instagram.
+          </p>
+
+          <ul class="vitrine">
+            <li>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-corrente" /></svg>
+              <h3>Correntes</h3>
+            </li>
+            <li>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-anel" /></svg>
+              <h3>Anéis e alianças</h3>
+            </li>
+            <li>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-brinco" /></svg>
+              <h3>Brincos</h3>
+            </li>
+            <li>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-pingente" /></svg>
+              <h3>Pingentes</h3>
+            </li>
+            <li>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-pulseira" /></svg>
+              <h3>Pulseiras</h3>
+            </li>
+          </ul>
+
+          <a class="link-texto" href="https://www.instagram.com/fkjoias750/" target="_blank" rel="noopener">Ver as peças disponíveis no Instagram</a>
+        </div>
+      </section>
+
+      <section id="encomenda" class="secao encomenda escuro" aria-labelledby="titulo-encomenda">
+        <div class="container">
+          <div>
+            <h2 id="titulo-encomenda">Sob encomenda, você aprova a joia antes de ela existir.</h2>
+            <p class="intro">
+              Aliança, pingente com inicial, anel desenhado do zero: a peça é modelada em 3D, você vê
+              como ela vai ficar e só depois ela é feita em ouro.
+            </p>
+
+            <ol class="passos">
+              <li>
+                <h3>Conte a sua ideia</h3>
+                <p>Mande uma foto de referência, um desenho ou só a descrição. Conversamos sobre tamanho, peso e orçamento.</p>
+              </li>
+              <li>
+                <h3>Aprove o modelo em 3D</h3>
+                <p>A joia é desenhada no computador e você vê a peça de todos os ângulos, podendo pedir ajustes.</p>
+              </li>
+              <li>
+                <h3>Confecção em ouro 18k</h3>
+                <p>Com o modelo aprovado, a peça é feita em ouro 18k (750).</p>
+              </li>
+              <li>
+                <h3>Entrega com certificado</h3>
+                <p>A joia chega até você com o certificado de garantia vitalícia.</p>
+              </li>
+            </ol>
+          </div>
+
+          <figure class="modelo-3d">
+            <svg viewBox="14 10 232 150" role="img" aria-label="Desenho em linhas de uma aliança, como aparece num modelo 3D">
+              <path d="M233.8 59.1L232.4 54.6L230.7 50.5L228.7 47.1L226.6 44.6L224.5 43.2L222.6 43.1L221.0 44.1L219.8 46.3L219.1 49.5L218.9 53.4L219.3 57.9L220.2 62.5L221.6 67.0L223.4 71.1L225.4 74.5L227.5 77.0L229.5 78.4L231.4 78.5L233.1 77.5L234.3 75.3L235.0 72.1L235.1 68.2L234.7 63.8L233.8 59.1M234.2 66.0L232.8 61.5L231.1 57.3L229.1 53.9L227.0 51.3L224.9 49.8L223.0 49.6L221.3 50.5L220.1 52.5L219.4 55.6L219.3 59.5L219.6 63.9L220.6 68.5L221.9 73.1L223.7 77.2L225.7 80.7L227.8 83.3L229.9 84.7L231.8 85.0L233.4 84.1L234.6 82.0L235.3 78.9L235.5 75.1L235.1 70.7L234.2 66.0M232.0 73.4L230.6 68.9L228.9 64.7L226.9 61.1L224.8 58.5L222.8 56.9L220.9 56.5L219.3 57.3L218.2 59.2L217.5 62.2L217.3 66.0L217.7 70.3L218.6 74.9L220.0 79.5L221.8 83.7L223.7 87.3L225.8 89.9L227.9 91.5L229.7 91.9L231.3 91.1L232.5 89.2L233.2 86.2L233.3 82.4L232.9 78.0L232.0 73.4M227.3 81.1L225.9 76.5L224.2 72.3L222.3 68.6L220.3 65.9L218.3 64.2L216.5 63.6L215.0 64.3L213.9 66.1L213.3 69.0L213.2 72.7L213.6 77.0L214.6 81.6L215.9 86.2L217.6 90.4L219.5 94.1L221.6 96.8L223.5 98.6L225.3 99.1L226.8 98.4L227.9 96.6L228.5 93.7L228.6 90.0L228.2 85.7L227.3 81.1M220.2 88.9L218.8 84.3L217.2 80.0L215.3 76.3L213.4 73.4L211.5 71.6L209.9 70.9L208.5 71.4L207.5 73.1L207.0 75.9L207.0 79.5L207.4 83.8L208.4 88.4L209.7 93.0L211.4 97.3L213.2 101.0L215.2 103.9L217.0 105.7L218.7 106.4L220.1 105.8L221.1 104.1L221.6 101.3L221.6 97.7L221.1 93.5L220.2 88.9M210.9 96.6L209.5 91.9L207.9 87.6L206.2 83.8L204.4 80.8L202.7 78.9L201.1 78.1L199.9 78.5L199.1 80.1L198.7 82.7L198.8 86.3L199.3 90.5L200.3 95.0L201.6 99.7L203.2 104.0L205.0 107.8L206.8 110.8L208.5 112.7L210.0 113.5L211.2 113.1L212.0 111.5L212.4 108.9L212.4 105.3L211.8 101.1L210.9 96.6M199.5 103.9L198.2 99.3L196.7 94.9L195.1 91.0L193.4 88.0L191.9 85.9L190.6 85.0L189.5 85.3L188.9 86.7L188.7 89.3L188.8 92.8L189.5 96.9L190.4 101.5L191.7 106.1L193.3 110.5L194.9 114.4L196.5 117.4L198.1 119.5L199.4 120.4L200.4 120.2L201.1 118.7L201.3 116.1L201.1 112.6L200.5 108.5L199.5 103.9M186.5 110.9L185.2 106.2L183.8 101.8L182.3 97.8L180.8 94.7L179.5 92.5L178.4 91.5L177.6 91.6L177.1 93.0L177.1 95.4L177.4 98.9L178.1 103.0L179.1 107.5L180.4 112.1L181.8 116.6L183.3 120.5L184.8 123.7L186.1 125.9L187.2 126.9L188.0 126.7L188.5 125.4L188.6 122.9L188.2 119.5L187.5 115.4L186.5 110.9M172.1 117.2L170.9 112.5L169.5 108.0L168.2 104.0L166.9 100.8L165.8 98.5L164.9 97.3L164.4 97.4L164.1 98.7L164.3 101.0L164.7 104.4L165.5 108.4L166.6 113.0L167.8 117.6L169.2 122.1L170.5 126.1L171.8 129.4L172.9 131.6L173.8 132.8L174.3 132.7L174.5 131.5L174.4 129.1L173.9 125.7L173.1 121.7L172.1 117.2M156.6 122.7L155.4 118.0L154.2 113.5L153.0 109.4L151.9 106.1L151.1 103.7L150.5 102.5L150.2 102.4L150.2 103.6L150.5 105.9L151.2 109.2L152.1 113.2L153.2 117.7L154.4 122.4L155.6 126.9L156.8 131.0L157.9 134.3L158.7 136.7L159.3 137.9L159.6 138.0L159.6 136.8L159.3 134.5L158.6 131.2L157.7 127.2L156.6 122.7M140.5 127.2L139.4 122.5L138.2 118.0L137.2 113.9L136.4 110.5L135.7 108.1L135.4 106.7L135.4 106.6L135.7 107.7L136.2 110.0L137.0 113.2L138.0 117.2L139.2 121.7L140.3 126.4L141.5 130.9L142.5 135.0L143.3 138.4L143.9 140.9L144.3 142.2L144.3 142.3L144.0 141.2L143.5 139.0L142.6 135.7L141.6 131.7L140.5 127.2M124.2 130.8L123.0 126.1L122.0 121.5L121.1 117.3L120.5 113.9L120.2 111.4L120.1 110.0L120.4 109.9L120.9 110.9L121.7 113.1L122.7 116.3L123.8 120.3L124.9 124.8L126.1 129.5L127.1 134.0L127.9 138.2L128.6 141.6L128.9 144.1L129.0 145.5L128.7 145.7L128.2 144.6L127.4 142.4L126.4 139.2L125.3 135.2L124.2 130.8M107.9 133.2L106.8 128.5L105.9 123.9L105.2 119.7L104.8 116.2L104.7 113.7L105.0 112.3L105.5 112.1L106.3 113.1L107.3 115.2L108.4 118.4L109.6 122.4L110.8 126.9L111.9 131.6L112.8 136.1L113.5 140.3L113.9 143.8L114.0 146.3L113.8 147.7L113.3 147.9L112.5 146.9L111.5 144.8L110.3 141.6L109.1 137.6L107.9 133.2M92.2 134.4L91.2 129.7L90.4 125.1L89.8 120.9L89.7 117.4L89.8 114.9L90.3 113.4L91.1 113.2L92.1 114.2L93.3 116.3L94.6 119.5L96.0 123.4L97.2 127.9L98.2 132.6L99.1 137.2L99.6 141.4L99.8 144.9L99.6 147.4L99.1 148.9L98.3 149.1L97.3 148.1L96.1 146.0L94.8 142.8L93.5 138.9L92.2 134.4M77.5 134.4L76.5 129.7L75.7 125.1L75.4 120.9L75.4 117.4L75.8 114.9L76.5 113.4L77.5 113.2L78.8 114.2L80.2 116.3L81.7 119.5L83.1 123.4L84.4 127.9L85.4 132.6L86.1 137.2L86.5 141.4L86.5 144.9L86.1 147.4L85.3 148.9L84.3 149.1L83.0 148.1L81.6 146.0L80.2 142.8L78.8 138.9L77.5 134.4M64.0 133.2L63.0 128.5L62.4 123.9L62.2 119.7L62.4 116.2L63.0 113.7L63.9 112.3L65.2 112.1L66.7 113.1L68.3 115.2L69.9 118.4L71.4 122.4L72.7 126.9L73.7 131.6L74.3 136.1L74.5 140.3L74.3 143.8L73.7 146.3L72.8 147.7L71.5 148.0L70.0 146.9L68.4 144.8L66.8 141.6L65.3 137.6L64.0 133.2M52.2 130.8L51.2 126.1L50.7 121.5L50.6 117.4L50.9 113.9L51.7 111.4L52.9 110.0L54.3 109.9L56.0 110.9L57.8 113.1L59.5 116.3L61.1 120.3L62.4 124.8L63.3 129.5L63.9 134.0L64.0 138.2L63.7 141.6L62.9 144.1L61.7 145.5L60.2 145.7L58.6 144.6L56.8 142.4L55.1 139.2L53.5 135.2L52.2 130.8M42.3 127.2L41.3 122.6L40.8 118.0L40.8 113.9L41.3 110.5L42.3 108.1L43.6 106.7L45.2 106.6L47.1 107.7L48.9 110.0L50.8 113.2L52.4 117.2L53.8 121.7L54.7 126.4L55.2 130.9L55.2 135.1L54.7 138.4L53.8 140.9L52.4 142.2L50.8 142.3L49.0 141.2L47.1 139.0L45.3 135.7L43.6 131.7L42.3 127.2M34.5 122.7L33.6 118.0L33.1 113.5L33.2 109.4L33.8 106.1L34.9 103.7L36.3 102.5L38.1 102.4L40.1 103.6L42.1 105.9L44.0 109.2L45.6 113.2L47.0 117.7L47.9 122.4L48.4 126.9L48.3 131.0L47.7 134.3L46.6 136.7L45.2 137.9L43.4 138.0L41.5 136.8L39.5 134.5L37.6 131.2L35.9 127.2L34.5 122.7M29.1 117.2L28.2 112.5L27.8 108.0L27.9 104.0L28.6 100.8L29.7 98.5L31.3 97.3L33.1 97.4L35.2 98.7L37.2 101.0L39.2 104.4L40.9 108.4L42.3 113.0L43.2 117.6L43.6 122.1L43.5 126.1L42.8 129.4L41.7 131.6L40.1 132.8L38.3 132.7L36.2 131.5L34.2 129.1L32.2 125.8L30.5 121.7L29.1 117.2M26.2 110.9L25.3 106.2L24.9 101.8L25.0 97.9L25.7 94.7L26.9 92.5L28.6 91.5L30.5 91.6L32.5 93.0L34.6 95.5L36.6 98.9L38.4 103.0L39.8 107.5L40.7 112.1L41.1 116.6L40.9 120.5L40.2 123.7L39.0 125.9L37.4 126.9L35.5 126.8L33.4 125.4L31.3 122.9L29.3 119.5L27.6 115.4L26.2 110.9M25.8 104.0L24.9 99.3L24.5 94.9L24.7 91.1L25.4 88.0L26.6 85.9L28.2 85.0L30.1 85.3L32.2 86.7L34.3 89.3L36.3 92.8L38.1 96.9L39.4 101.5L40.4 106.1L40.7 110.5L40.6 114.4L39.9 117.5L38.7 119.5L37.0 120.4L35.1 120.2L33.0 118.7L30.9 116.1L28.9 112.7L27.2 108.5L25.8 104.0M28.0 96.6L27.1 92.0L26.7 87.6L26.8 83.8L27.5 80.8L28.7 78.9L30.3 78.1L32.1 78.5L34.2 80.1L36.3 82.7L38.2 86.3L40.0 90.5L41.4 95.1L42.3 99.7L42.7 104.0L42.5 107.8L41.8 110.8L40.7 112.7L39.1 113.5L37.2 113.1L35.2 111.5L33.1 108.9L31.1 105.3L29.4 101.1L28.0 96.6M32.7 88.9L31.8 84.3L31.4 80.0L31.5 76.3L32.1 73.4L33.2 71.6L34.7 70.9L36.5 71.4L38.4 73.2L40.5 75.9L42.4 79.6L44.1 83.8L45.4 88.4L46.4 93.0L46.8 97.3L46.7 101.0L46.1 103.9L45.0 105.7L43.5 106.4L41.7 105.8L39.7 104.1L37.7 101.4L35.8 97.7L34.1 93.5L32.7 88.9M39.8 81.1L38.9 76.5L38.4 72.3L38.4 68.7L38.9 65.9L39.9 64.2L41.3 63.6L43.0 64.3L44.8 66.1L46.8 69.0L48.6 72.7L50.3 77.0L51.6 81.6L52.6 86.2L53.0 90.5L53.0 94.1L52.5 96.9L51.5 98.6L50.1 99.1L48.5 98.4L46.6 96.6L44.7 93.7L42.8 90.0L41.2 85.7L39.8 81.1M49.1 73.4L48.2 68.9L47.6 64.7L47.6 61.1L48.0 58.5L48.8 56.9L50.0 56.5L51.5 57.3L53.2 59.2L55.0 62.2L56.8 66.0L58.4 70.3L59.7 75.0L60.7 79.5L61.2 83.7L61.3 87.3L60.9 89.9L60.1 91.5L58.9 91.9L57.3 91.1L55.6 89.2L53.8 86.2L52.1 82.4L50.5 78.1L49.1 73.4M60.5 66.1L59.5 61.5L58.9 57.4L58.7 53.9L58.9 51.3L59.6 49.8L60.6 49.6L61.9 50.5L63.5 52.6L65.1 55.6L66.7 59.5L68.3 63.9L69.6 68.5L70.5 73.1L71.2 77.2L71.3 80.7L71.1 83.3L70.5 84.7L69.4 85.0L68.1 84.1L66.6 82.0L64.9 79.0L63.3 75.1L61.8 70.7L60.5 66.1M73.5 59.1L72.5 54.6L71.8 50.5L71.4 47.1L71.5 44.6L72.0 43.3L72.8 43.1L73.9 44.1L75.2 46.3L76.7 49.5L78.2 53.4L79.6 57.9L80.9 62.5L81.9 67.0L82.6 71.1L82.9 74.6L82.9 77.0L82.4 78.4L81.6 78.5L80.5 77.5L79.2 75.3L77.7 72.2L76.2 68.2L74.8 63.8L73.5 59.1M87.9 52.8L86.9 48.3L86.1 44.3L85.6 40.9L85.5 38.5L85.7 37.3L86.2 37.2L87.1 38.4L88.2 40.6L89.5 43.9L90.8 47.9L92.2 52.4L93.4 57.0L94.5 61.6L95.3 65.6L95.7 69.0L95.9 71.3L95.6 72.6L95.1 72.7L94.2 71.5L93.1 69.2L91.8 66.0L90.5 62.0L89.1 57.5L87.9 52.8M103.4 47.3L102.3 42.8L101.4 38.8L100.7 35.5L100.4 33.2L100.4 32.0L100.7 32.1L101.3 33.3L102.1 35.7L103.2 39.0L104.4 43.1L105.6 47.6L106.8 52.3L107.9 56.8L108.8 60.8L109.5 64.1L109.8 66.4L109.8 67.6L109.5 67.5L108.9 66.3L108.1 63.9L107.0 60.6L105.8 56.5L104.6 52.0L103.4 47.3M119.5 42.8L118.4 38.3L117.4 34.3L116.5 31.0L116.0 28.8L115.7 27.7L115.7 27.8L116.1 29.1L116.7 31.6L117.5 35.0L118.5 39.1L119.7 43.6L120.8 48.3L122.0 52.8L123.0 56.8L123.8 60.0L124.3 62.3L124.6 63.4L124.6 63.3L124.3 61.9L123.6 59.5L122.8 56.1L121.8 52.0L120.6 47.5L119.5 42.8M135.8 39.2L134.7 34.8L133.6 30.8L132.6 27.6L131.8 25.4L131.3 24.3L131.0 24.5L131.1 25.9L131.4 28.4L132.1 31.8L132.9 36.0L133.9 40.5L135.1 45.2L136.2 49.7L137.3 53.7L138.3 56.9L139.1 59.1L139.6 60.1L139.9 60.0L139.8 58.6L139.5 56.1L138.9 52.7L138.0 48.5L137.0 43.9L135.8 39.2M152.1 36.8L150.9 32.4L149.7 28.4L148.5 25.2L147.5 23.1L146.7 22.1L146.2 22.3L146.0 23.7L146.1 26.2L146.5 29.7L147.2 33.9L148.1 38.4L149.2 43.1L150.4 47.6L151.6 51.6L152.7 54.8L153.7 56.9L154.5 57.9L155.0 57.7L155.3 56.3L155.2 53.8L154.8 50.3L154.1 46.1L153.2 41.5L152.1 36.8M167.8 35.6L166.5 31.1L165.2 27.2L163.9 24.0L162.7 21.9L161.7 20.9L160.9 21.1L160.4 22.6L160.2 25.1L160.4 28.6L160.9 32.8L161.8 37.4L162.8 42.1L164.0 46.6L165.4 50.5L166.7 53.7L167.9 55.8L168.9 56.8L169.7 56.6L170.2 55.1L170.3 52.6L170.2 49.1L169.6 44.9L168.8 40.3L167.8 35.6M182.5 35.6L181.2 31.1L179.8 27.2L178.4 24.0L177.0 21.9L175.7 20.9L174.7 21.1L173.9 22.6L173.5 25.1L173.5 28.6L173.9 32.8L174.6 37.4L175.6 42.1L176.9 46.6L178.3 50.5L179.8 53.7L181.2 55.8L182.5 56.8L183.5 56.6L184.2 55.1L184.6 52.6L184.6 49.1L184.3 44.9L183.5 40.3L182.5 35.6M196.0 36.8L194.7 32.4L193.2 28.4L191.6 25.2L190.0 23.1L188.5 22.0L187.2 22.3L186.3 23.7L185.7 26.2L185.5 29.7L185.7 33.9L186.3 38.4L187.3 43.1L188.6 47.6L190.1 51.6L191.7 54.8L193.3 56.9L194.8 57.9L196.1 57.7L197.0 56.3L197.6 53.8L197.8 50.3L197.6 46.1L197.0 41.5L196.0 36.8M207.8 39.2L206.5 34.8L204.9 30.8L203.2 27.6L201.4 25.4L199.8 24.3L198.3 24.5L197.1 25.9L196.3 28.4L196.0 31.8L196.1 36.0L196.7 40.5L197.6 45.2L198.9 49.7L200.5 53.7L202.2 56.9L204.0 59.1L205.7 60.1L207.1 60.0L208.3 58.6L209.1 56.1L209.4 52.6L209.3 48.5L208.8 43.9L207.8 39.2M217.7 42.8L216.4 38.3L214.7 34.3L212.9 31.0L211.0 28.8L209.2 27.7L207.6 27.8L206.2 29.1L205.3 31.6L204.8 34.9L204.8 39.1L205.3 43.6L206.2 48.3L207.6 52.8L209.2 56.8L211.1 60.0L212.9 62.3L214.8 63.4L216.4 63.3L217.7 61.9L218.7 59.5L219.2 56.1L219.2 52.0L218.7 47.4L217.7 42.8M225.5 47.3L224.1 42.8L222.4 38.8L220.5 35.5L218.5 33.2L216.6 32.0L214.8 32.1L213.4 33.3L212.3 35.7L211.7 39.0L211.6 43.1L212.1 47.6L213.0 52.3L214.4 56.8L216.0 60.8L217.9 64.1L219.9 66.4L221.9 67.6L223.7 67.5L225.1 66.3L226.2 63.9L226.8 60.6L226.9 56.5L226.4 52.0L225.5 47.3M230.9 52.8L229.5 48.3L227.8 44.2L225.8 40.9L223.8 38.5L221.7 37.3L219.9 37.2L218.3 38.4L217.2 40.6L216.5 43.9L216.4 47.9L216.8 52.4L217.7 57.0L219.1 61.6L220.8 65.6L222.8 69.0L224.8 71.3L226.9 72.6L228.7 72.7L230.3 71.5L231.4 69.2L232.1 66.0L232.2 62.0L231.8 57.5L230.9 52.8M233.8 59.1L234.3 62.1L234.3 65.2L233.7 68.5L232.7 71.8L231.2 75.1L229.1 78.5L226.6 82.0L223.6 85.4L220.2 88.9L216.3 92.3L212.0 95.7L207.3 99.1L202.2 102.3L196.8 105.5L191.0 108.6L185.0 111.6L178.7 114.5L172.1 117.2L165.3 119.7L158.4 122.1L151.3 124.3L144.1 126.3L136.9 128.1L129.6 129.7L122.3 131.1L115.1 132.2L107.9 133.2L100.9 133.9L94.0 134.3L87.2 134.5L80.7 134.5L74.4 134.2L68.4 133.7L62.6 133.0L57.2 132.0L52.2 130.8L47.5 129.3L43.3 127.7L39.4 125.8L36.0 123.8L33.1 121.5L30.6 119.1L28.7 116.5L27.2 113.8L26.2 110.9L25.7 107.9L25.7 104.8L26.3 101.5L27.3 98.2L28.8 94.9L30.9 91.5L33.4 88.0L36.4 84.6L39.8 81.1L43.7 77.7L48.0 74.3L52.7 70.9L57.8 67.7L63.2 64.5L69.0 61.4L75.0 58.4L81.3 55.5L87.9 52.8L94.7 50.3L101.6 47.9L108.7 45.7L115.9 43.7L123.1 41.9L130.4 40.3L137.7 38.9L144.9 37.8L152.1 36.8L159.1 36.1L166.0 35.7L172.8 35.5L179.3 35.5L185.6 35.8L191.6 36.3L197.4 37.0L202.8 38.0L207.8 39.2L212.5 40.7L216.7 42.3L220.6 44.2L224.0 46.2L226.9 48.5L229.4 50.9L231.3 53.5L232.8 56.2L233.8 59.1M229.9 49.0L230.4 52.0L230.4 55.1L229.8 58.2L228.8 61.5L227.3 64.8L225.3 68.2L222.8 71.6L219.9 75.0L216.5 78.4L212.6 81.8L208.4 85.2L203.7 88.5L198.7 91.7L193.4 94.9L187.7 97.9L181.7 100.9L175.4 103.7L169.0 106.3L162.3 108.9L155.4 111.2L148.5 113.4L141.4 115.4L134.2 117.1L127.0 118.7L119.8 120.1L112.7 121.2L105.6 122.1L98.6 122.8L91.8 123.3L85.1 123.5L78.7 123.4L72.5 123.2L66.5 122.7L60.9 121.9L55.5 121.0L50.6 119.8L46.0 118.4L41.8 116.7L38.0 114.9L34.6 112.9L31.7 110.6L29.3 108.3L27.3 105.7L25.9 103.0L24.9 100.1L24.4 97.2L24.4 94.1L25.0 90.9L26.0 87.7L27.5 84.3L29.5 81.0L32.0 77.6L34.9 74.2L38.3 70.7L42.2 67.4L46.4 64.0L51.1 60.7L56.1 57.5L61.5 54.3L67.1 51.2L73.1 48.3L79.4 45.5L85.8 42.8L92.5 40.3L99.4 38.0L106.3 35.8L113.4 33.8L120.6 32.0L127.8 30.4L135.0 29.1L142.1 27.9L149.2 27.0L156.2 26.3L163.0 25.9L169.7 25.7L176.1 25.7L182.3 26.0L188.3 26.5L193.9 27.2L199.3 28.2L204.2 29.4L208.8 30.8L213.0 32.4L216.8 34.3L220.2 36.3L223.1 38.5L225.5 40.9L227.5 43.5L229.0 46.2L229.9 49.0M224.9 43.4L225.4 46.3L225.4 49.3L224.8 52.3L223.9 55.5L222.4 58.7L220.4 62.0L218.0 65.2L215.2 68.5L211.9 71.8L208.2 75.1L204.1 78.4L199.6 81.6L194.7 84.7L189.6 87.7L184.1 90.7L178.3 93.5L172.3 96.3L166.0 98.8L159.5 101.3L152.9 103.6L146.2 105.7L139.3 107.6L132.4 109.3L125.4 110.8L118.5 112.1L111.6 113.2L104.7 114.1L98.0 114.8L91.4 115.2L84.9 115.4L78.7 115.4L72.7 115.1L66.9 114.6L61.5 113.9L56.3 113.0L51.5 111.8L47.1 110.5L43.0 108.9L39.3 107.1L36.1 105.2L33.3 103.0L30.9 100.7L29.0 98.2L27.6 95.6L26.7 92.9L26.2 90.0L26.2 87.0L26.7 83.9L27.7 80.8L29.2 77.6L31.1 74.3L33.6 71.0L36.4 67.7L39.7 64.4L43.4 61.2L47.5 57.9L52.0 54.7L56.8 51.6L62.0 48.5L67.5 45.6L73.3 42.7L79.3 40.0L85.6 37.4L92.1 35.0L98.7 32.7L105.4 30.6L112.3 28.7L119.2 27.0L126.2 25.5L133.1 24.1L140.0 23.0L146.9 22.2L153.6 21.5L160.2 21.1L166.7 20.9L172.9 20.9L178.9 21.2L184.7 21.6L190.1 22.4L195.3 23.3L200.1 24.4L204.5 25.8L208.6 27.4L212.3 29.2L215.5 31.1L218.3 33.3L220.7 35.6L222.6 38.1L224.0 40.7L224.9 43.4M220.7 44.5L221.2 47.2L221.1 50.1L220.7 53.0L219.7 56.0L218.3 59.1L216.4 62.2L214.1 65.4L211.4 68.5L208.3 71.7L204.7 74.8L200.8 77.9L196.5 81.0L191.8 84.0L186.9 86.9L181.6 89.7L176.1 92.5L170.3 95.1L164.3 97.5L158.1 99.9L151.8 102.1L145.3 104.1L138.7 105.9L132.1 107.6L125.4 109.0L118.8 110.3L112.2 111.3L105.6 112.2L99.2 112.8L92.8 113.2L86.7 113.4L80.7 113.4L74.9 113.1L69.4 112.7L64.2 112.0L59.3 111.1L54.7 110.0L50.4 108.7L46.5 107.2L43.0 105.5L39.9 103.6L37.2 101.5L34.9 99.3L33.1 97.0L31.8 94.4L30.9 91.8L30.4 89.1L30.4 86.2L30.9 83.3L31.9 80.2L33.3 77.2L35.2 74.1L37.5 70.9L40.2 67.8L43.3 64.6L46.9 61.5L50.8 58.3L55.1 55.3L59.8 52.3L64.7 49.4L70.0 46.5L75.5 43.8L81.3 41.2L87.3 38.7L93.5 36.4L99.8 34.2L106.3 32.2L112.9 30.4L119.5 28.7L126.1 27.3L132.8 26.0L139.4 24.9L146.0 24.1L152.4 23.5L158.8 23.1L164.9 22.9L170.9 22.9L176.7 23.1L182.2 23.6L187.4 24.3L192.3 25.2L196.9 26.3L201.2 27.6L205.1 29.1L208.6 30.8L211.7 32.7L214.4 34.7L216.7 37.0L218.5 39.3L219.8 41.8L220.7 44.5M218.9 51.8L219.4 54.4L219.3 57.2L218.9 60.0L217.9 62.9L216.6 65.9L214.8 68.9L212.6 71.9L209.9 75.0L206.9 78.0L203.5 81.0L199.7 84.0L195.5 87.0L191.1 89.9L186.3 92.7L181.2 95.4L175.9 98.0L170.3 100.5L164.5 102.9L158.6 105.2L152.4 107.3L146.2 109.2L139.9 111.0L133.5 112.6L127.1 114.0L120.6 115.2L114.3 116.2L107.9 117.0L101.7 117.6L95.6 118.0L89.7 118.2L83.9 118.2L78.4 118.0L73.1 117.5L68.0 116.9L63.2 116.0L58.8 114.9L54.7 113.7L50.9 112.2L47.6 110.6L44.6 108.8L42.0 106.8L39.8 104.6L38.0 102.4L36.7 99.9L35.9 97.4L35.4 94.7L35.5 92.0L35.9 89.2L36.9 86.3L38.2 83.3L40.0 80.3L42.2 77.3L44.9 74.2L47.9 71.2L51.3 68.1L55.1 65.1L59.3 62.2L63.7 59.3L68.5 56.5L73.6 53.7L78.9 51.1L84.5 48.6L90.3 46.2L96.3 44.0L102.4 41.9L108.6 39.9L114.9 38.2L121.3 36.6L127.7 35.2L134.2 34.0L140.5 32.9L146.9 32.1L153.1 31.5L159.2 31.1L165.1 30.9L170.9 31.0L176.4 31.2L181.8 31.6L186.8 32.3L191.6 33.2L196.0 34.2L200.1 35.5L203.9 37.0L207.2 38.6L210.2 40.4L212.8 42.4L215.0 44.5L216.8 46.8L218.1 49.2L218.9 51.8M220.2 62.5L220.7 65.1L220.6 67.8L220.2 70.6L219.3 73.5L217.9 76.4L216.2 79.4L214.0 82.4L211.4 85.4L208.4 88.4L205.0 91.4L201.3 94.3L197.2 97.2L192.8 100.1L188.0 102.8L183.0 105.5L177.8 108.1L172.3 110.6L166.6 113.0L160.7 115.2L154.7 117.2L148.5 119.2L142.3 120.9L136.0 122.5L129.7 123.9L123.3 125.1L117.0 126.1L110.8 126.9L104.7 127.5L98.7 127.9L92.8 128.0L87.1 128.0L81.7 127.8L76.4 127.3L71.4 126.7L66.8 125.8L62.4 124.8L58.3 123.5L54.6 122.1L51.3 120.5L48.3 118.7L45.8 116.7L43.6 114.6L41.9 112.4L40.6 110.0L39.8 107.5L39.3 104.9L39.4 102.2L39.8 99.4L40.7 96.5L42.1 93.6L43.8 90.6L46.0 87.6L48.6 84.6L51.6 81.6L55.0 78.6L58.7 75.7L62.8 72.8L67.2 69.9L72.0 67.2L77.0 64.5L82.2 61.9L87.7 59.4L93.4 57.0L99.3 54.8L105.3 52.8L111.5 50.8L117.7 49.1L124.0 47.5L130.3 46.1L136.7 44.9L143.0 43.9L149.2 43.1L155.3 42.5L161.3 42.1L167.2 42.0L172.9 42.0L178.3 42.2L183.6 42.7L188.6 43.3L193.2 44.2L197.6 45.2L201.7 46.5L205.4 47.9L208.7 49.5L211.7 51.3L214.2 53.3L216.4 55.4L218.1 57.6L219.4 60.0L220.2 62.5M224.1 72.6L224.6 75.3L224.5 78.0L224.1 80.8L223.1 83.7L221.8 86.7L220.0 89.7L217.8 92.7L215.1 95.8L212.1 98.8L208.7 101.9L204.9 104.9L200.7 107.8L196.3 110.7L191.5 113.5L186.4 116.3L181.1 118.9L175.5 121.4L169.7 123.8L163.7 126.0L157.6 128.1L151.4 130.1L145.1 131.8L138.7 133.4L132.3 134.8L125.8 136.0L119.5 137.1L113.1 137.9L106.9 138.5L100.8 138.9L94.9 139.1L89.1 139.0L83.6 138.8L78.2 138.4L73.2 137.7L68.4 136.8L64.0 135.8L59.9 134.5L56.1 133.0L52.8 131.4L49.8 129.6L47.2 127.6L45.0 125.5L43.2 123.2L41.9 120.8L41.1 118.2L40.6 115.6L40.7 112.8L41.1 110.0L42.1 107.1L43.4 104.1L45.2 101.1L47.4 98.1L50.1 95.0L53.1 92.0L56.5 89.0L60.3 86.0L64.5 83.0L68.9 80.1L73.7 77.3L78.8 74.6L84.1 72.0L89.7 69.5L95.5 67.1L101.4 64.8L107.6 62.7L113.8 60.8L120.1 59.0L126.5 57.4L132.9 56.0L139.4 54.8L145.7 53.8L152.1 53.0L158.3 52.4L164.4 52.0L170.3 51.8L176.1 51.8L181.6 52.0L186.9 52.5L192.0 53.1L196.8 54.0L201.2 55.1L205.3 56.3L209.1 57.8L212.4 59.4L215.4 61.2L218.0 63.2L220.2 65.4L222.0 67.6L223.3 70.1L224.1 72.6M229.1 78.2L229.6 80.9L229.6 83.8L229.1 86.7L228.1 89.8L226.7 92.8L224.8 95.9L222.5 99.1L219.8 102.2L216.7 105.4L213.1 108.5L209.2 111.7L204.9 114.7L200.2 117.7L195.3 120.6L190.0 123.5L184.5 126.2L178.7 128.8L172.7 131.3L166.5 133.6L160.2 135.8L153.7 137.8L147.1 139.6L140.5 141.3L133.9 142.7L127.2 144.0L120.6 145.1L114.0 145.9L107.6 146.5L101.2 146.9L95.1 147.1L89.1 147.1L83.3 146.9L77.8 146.4L72.6 145.7L67.7 144.8L63.1 143.7L58.8 142.4L54.9 140.9L51.4 139.2L48.3 137.3L45.6 135.3L43.3 133.0L41.5 130.7L40.2 128.2L39.3 125.5L38.8 122.8L38.9 119.9L39.3 117.0L40.3 114.0L41.7 110.9L43.6 107.8L45.9 104.6L48.6 101.5L51.7 98.3L55.3 95.2L59.2 92.1L63.5 89.0L68.2 86.0L73.1 83.1L78.4 80.3L83.9 77.5L89.7 74.9L95.7 72.5L101.9 70.1L108.2 67.9L114.7 65.9L121.3 64.1L127.9 62.4L134.6 61.0L141.2 59.7L147.8 58.7L154.4 57.8L160.8 57.2L167.2 56.8L173.3 56.6L179.3 56.6L185.1 56.9L190.6 57.3L195.8 58.0L200.7 58.9L205.3 60.0L209.6 61.3L213.5 62.8L217.0 64.5L220.1 66.4L222.8 68.5L225.1 70.7L226.9 73.0L228.2 75.6L229.1 78.2M233.3 77.1L233.8 80.0L233.8 83.0L233.3 86.1L232.3 89.2L230.8 92.4L228.9 95.7L226.4 99.0L223.6 102.3L220.3 105.6L216.6 108.8L212.5 112.1L208.0 115.3L203.2 118.4L198.0 121.5L192.5 124.4L186.7 127.3L180.7 130.0L174.4 132.6L167.9 135.0L161.3 137.3L154.6 139.4L147.7 141.3L140.8 143.0L133.8 144.5L126.9 145.9L120.0 147.0L113.1 147.8L106.4 148.5L99.8 148.9L93.3 149.1L87.1 149.1L81.1 148.8L75.3 148.4L69.9 147.6L64.7 146.7L59.9 145.6L55.5 144.2L51.4 142.6L47.7 140.8L44.5 138.9L41.7 136.7L39.3 134.4L37.4 131.9L36.0 129.3L35.1 126.6L34.6 123.7L34.6 120.7L35.2 117.7L36.1 114.5L37.6 111.3L39.6 108.0L42.0 104.8L44.8 101.5L48.1 98.2L51.8 94.9L55.9 91.6L60.4 88.4L65.3 85.3L70.4 82.3L75.9 79.3L81.7 76.5L87.7 73.7L94.0 71.2L100.5 68.7L107.1 66.4L113.8 64.3L120.7 62.4L127.6 60.7L134.6 59.2L141.5 57.9L148.4 56.8L155.3 55.9L162.0 55.2L168.6 54.8L175.1 54.6L181.3 54.6L187.3 54.9L193.1 55.4L198.5 56.1L203.7 57.0L208.5 58.2L212.9 59.5L217.0 61.1L220.7 62.9L223.9 64.8L226.7 67.0L229.1 69.3L231.0 71.8L232.4 74.4L233.3 77.1M235.1 69.9L235.6 72.8L235.6 75.9L235.0 79.1L234.0 82.3L232.5 85.7L230.5 89.0L228.0 92.4L225.1 95.8L221.7 99.3L217.8 102.6L213.6 106.0L208.9 109.3L203.9 112.5L198.5 115.7L192.9 118.8L186.9 121.7L180.6 124.5L174.2 127.2L167.5 129.7L160.6 132.0L153.7 134.2L146.6 136.2L139.4 138.0L132.2 139.6L125.0 140.9L117.9 142.1L110.8 143.0L103.8 143.7L97.0 144.1L90.3 144.3L83.9 144.3L77.7 144.0L71.7 143.5L66.1 142.8L60.7 141.8L55.8 140.6L51.2 139.2L47.0 137.6L43.2 135.7L39.8 133.7L36.9 131.5L34.5 129.1L32.5 126.5L31.0 123.8L30.1 121.0L29.6 118.0L29.6 114.9L30.2 111.8L31.2 108.5L32.7 105.2L34.7 101.8L37.2 98.4L40.1 95.0L43.5 91.6L47.4 88.2L51.6 84.8L56.3 81.5L61.3 78.3L66.6 75.1L72.3 72.1L78.3 69.1L84.6 66.3L91.0 63.7L97.7 61.1L104.6 58.8L111.5 56.6L118.6 54.6L125.8 52.9L133.0 51.3L140.2 49.9L147.3 48.8L154.4 47.9L161.4 47.2L168.2 46.7L174.9 46.5L181.3 46.6L187.5 46.8L193.5 47.3L199.1 48.1L204.5 49.0L209.4 50.2L214.0 51.6L218.2 53.3L222.0 55.1L225.4 57.1L228.3 59.4L230.7 61.7L232.7 64.3L234.1 67.0L235.1 69.9" fill="none" stroke="#e5b33b" stroke-width="0.5" stroke-opacity="0.85" />
+            </svg>
+            <figcaption>É assim que a aliança aparece na modelagem 3D, antes de existir em ouro.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="compra" class="secao compra faixa-ouro" aria-labelledby="titulo-compra">
+        <div class="container">
+          <div>
+            <h2 id="titulo-compra">Tem joia de ouro parada em casa?</h2>
+            <p class="intro">A FK Joias também compra joias em ouro. Fale com a gente para avaliar a sua peça.</p>
+          </div>
+          <a class="botao botao-preto" href="https://ig.me/m/fkjoias750" target="_blank" rel="noopener">Falar sobre venda de ouro</a>
+        </div>
+      </section>
+
+      <section id="garantia" class="secao garantia claro" aria-labelledby="titulo-garantia">
+        <div class="container">
+          <div class="certificado" role="img" aria-label="Ilustração do certificado de garantia vitalícia que acompanha cada joia">
+            <p class="titulo-cert">Certificado de garantia</p>
+            <dl>
+              <dt>Material</dt>
+              <dd>Ouro 18k (750)</dd>
+              <dt>Garantia</dt>
+              <dd>Vitalícia</dd>
+              <dt>Emitido por</dt>
+              <dd>FK Joias</dd>
+            </dl>
+            <div class="assinatura">
+              <span class="linha">Assinatura</span>
+              <span class="selo"><svg viewBox="0 0 88 72"><use href="#marca-fk" /></svg></span>
+            </div>
+          </div>
+
+          <div>
+            <h2 id="titulo-garantia">Garantia vitalícia, por escrito.</h2>
+            <p class="intro">
+              Toda joia sai da FK com certificado de garantia vitalícia. Guarde o certificado junto
+              com a peça: é ele que comprova a sua garantia.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao convite escuro" aria-labelledby="titulo-convite">
+        <div class="container">
+          <h2 id="titulo-convite">Vamos conversar sobre a sua joia?</h2>
+          <p class="intro">Mande uma mensagem com a peça que você procura ou a ideia que quer tirar do papel.</p>
+          <div class="botoes">
+            <a class="botao botao-ouro" href="https://ig.me/m/fkjoias750" target="_blank" rel="noopener">Pedir orçamento</a>
+            <a class="botao botao-linha" href="https://www.instagram.com/fkjoias750/" target="_blank" rel="noopener">Seguir no Instagram</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <a class="marca" href="#conteudo" aria-label="FK Joias, voltar ao início">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><use href="#marca-fk" /></svg>
+          <span class="marca-texto">FK JOIAS</span>
+        </a>
+        <div>
+          <p>Compra, venda e confecção de joias em ouro 18k.</p>
+          <p><a href="https://www.instagram.com/fkjoias750/" target="_blank" rel="noopener">Instagram</a> · Site criado por <a href="https://7jotadev.github.io/" target="_blank" rel="noopener">João Abdon</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="stories" id="stories" aria-labelledby="stories-titulo">
+      <div class="stories-corpo">
+        <div class="stories-barras" id="stories-barras"></div>
+        <div class="stories-topo">
+          <span class="mini"><svg viewBox="0 0 88 72" aria-hidden="true"><use href="#marca-fk" /></svg></span>
+          <span class="stories-titulo" id="stories-titulo"></span>
+          <button class="stories-fechar" type="button" id="stories-fechar" aria-label="Fechar">×</button>
+        </div>
+        <div class="stories-palco" id="stories-palco"></div>
+        <p class="stories-legenda" id="stories-legenda" aria-live="polite"></p>
+        <button class="stories-toque anterior" type="button" id="stories-anterior" aria-label="Foto anterior"></button>
+        <button class="stories-toque proximo" type="button" id="stories-proximo" aria-label="Próxima foto"></button>
+      </div>
+    </dialog>
+
+    <script>
+      // Destaques: troque "foto" pelo caminho da imagem (ex.: 'clientes/aliancas-1.jpg').
+      // Enquanto "foto" estiver vazio, aparece um espaço reservado.
+      const DESTAQUES = [
+        {
+          titulo: 'Alianças',
+          icone: 'i-anel',
+          fotos: [
+            { foto: '', legenda: 'Alianças sob encomenda, modeladas em 3D.' },
+            { foto: '', legenda: 'O casal com as alianças no dia da entrega.' },
+          ],
+        },
+        {
+          titulo: 'Correntes',
+          icone: 'i-corrente',
+          fotos: [
+            { foto: '', legenda: 'Corrente em ouro 18k.' },
+            { foto: '', legenda: 'Cliente usando a corrente nova.' },
+          ],
+        },
+        {
+          titulo: 'Anéis',
+          icone: 'i-anel',
+          fotos: [{ foto: '', legenda: 'Anel em ouro 18k entregue com certificado.' }],
+        },
+        {
+          titulo: 'Pingentes',
+          icone: 'i-pingente',
+          fotos: [
+            { foto: '', legenda: 'Pingente com inicial.' },
+            { foto: '', legenda: 'Pingente personalizado no cliente.' },
+          ],
+        },
+        {
+          titulo: 'Encomendas 3D',
+          icone: 'i-3d',
+          fotos: [
+            { foto: '', legenda: 'Modelo 3D aprovado pelo cliente.' },
+            { foto: '', legenda: 'A mesma peça, pronta em ouro.' },
+          ],
+        },
+      ]
+
+      const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const lista = document.getElementById('bolinhas')
+      const janela = document.getElementById('stories')
+      const barras = document.getElementById('stories-barras')
+      const titulo = document.getElementById('stories-titulo')
+      const palco = document.getElementById('stories-palco')
+      const legenda = document.getElementById('stories-legenda')
+      let destaqueAtual = 0
+      let fotoAtual = 0
+      let temporizador = null
+
+      function icone(id) {
+        return `<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${id}" /></svg>`
+      }
+
+      DESTAQUES.forEach((destaque, indice) => {
+        const capa = destaque.fotos[0].foto
+        const item = document.createElement('li')
+        item.innerHTML = `
+          <button class="bolinha" type="button">
+            <span class="bolinha-anel">
+              <span class="bolinha-foto">${capa ? `<img src="${capa}" alt="">` : icone(destaque.icone)}</span>
+            </span>
+            <span>${destaque.titulo}</span>
+          </button>`
+        item.querySelector('button').addEventListener('click', () => abrir(indice))
+        lista.appendChild(item)
+      })
+
+      function mostrar() {
+        const destaque = DESTAQUES[destaqueAtual]
+        const item = destaque.fotos[fotoAtual]
+        titulo.textContent = destaque.titulo
+        barras.innerHTML = destaque.fotos
+          .map((_, i) => `<span class="${i < fotoAtual ? 'vista' : i === fotoAtual ? 'atual' : ''}"></span>`)
+          .join('')
+        palco.innerHTML = item.foto
+          ? `<img src="${item.foto}" alt="${item.legenda}">`
+          : `<div class="stories-vazio">${icone(destaque.icone)}<p>Aqui entra a foto do cliente com a joia, dos destaques do Instagram.</p></div>`
+        legenda.textContent = item.legenda
+        clearTimeout(temporizador)
+        if (!reduzirMovimento) {
+          temporizador = setTimeout(avancar, 5000)
+        }
+      }
+
+      function abrir(indice) {
+        destaqueAtual = indice
+        fotoAtual = 0
+        janela.showModal()
+        mostrar()
+      }
+
+      function avancar() {
+        const destaque = DESTAQUES[destaqueAtual]
+        if (fotoAtual < destaque.fotos.length - 1) {
+          fotoAtual++
+        } else if (destaqueAtual < DESTAQUES.length - 1) {
+          destaqueAtual++
+          fotoAtual = 0
+        } else {
+          janela.close()
+          return
+        }
+        mostrar()
+      }
+
+      function voltar() {
+        if (fotoAtual > 0) {
+          fotoAtual--
+        } else if (destaqueAtual > 0) {
+          destaqueAtual--
+          fotoAtual = DESTAQUES[destaqueAtual].fotos.length - 1
+        }
+        mostrar()
+      }
+
+      document.getElementById('stories-proximo').addEventListener('click', avancar)
+      document.getElementById('stories-anterior').addEventListener('click', voltar)
+      document.getElementById('stories-fechar').addEventListener('click', () => janela.close())
+      janela.addEventListener('close', () => clearTimeout(temporizador))
+      janela.addEventListener('click', (evento) => {
+        if (evento.target === janela) janela.close()
+      })
+      janela.addEventListener('keydown', (evento) => {
+        if (evento.key === 'ArrowRight') avancar()
+        if (evento.key === 'ArrowLeft') voltar()
+      })
+    </script>
+  </body>
+</html>
