@@ -335,6 +335,16 @@
     scrollbar-width: none;
   }
   .trilho::-webkit-scrollbar, .telas::-webkit-scrollbar { display: none; }
+  /* do tablet para cima, os cartões ficam numa grade centralizada; no celular, continuam deslizando para o lado */
+  @media (min-width: 701px) {
+    .trilho {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none;
+      max-width: var(--largura); margin: 2.5rem auto 0; padding: 1rem 1.5rem 1.75rem;
+    }
+  }
+  @media (min-width: 1200px) {
+    .trilho { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   .cartao {
     flex: 1 0 min(86vw, 22rem); min-width: 0; scroll-snap-align: start;
     background: var(--noite); border: 1px solid var(--linha); border-radius: 1rem; overflow: hidden;
