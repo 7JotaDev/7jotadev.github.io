@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Espaço Lumê | Clínica de Estética em Salvador</title>
+  <meta name="description" content="Tratamentos estéticos com resultado real em Salvador. Agende pelo WhatsApp e descubra o cuidado que você merece no Espaço Lumê." />
+  <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
+
+  <style>
+    @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/inter.woff2') format('woff2'); }
+    @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('../assets/fonts/cormorant-garamond.woff2') format('woff2'); }
+    @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; font-display: swap; src: url('../assets/fonts/cormorant-garamond-italic.woff2') format('woff2'); }
+
+    :root {
+      --creme:      #FAF7F4;
+      --creme-2:    #F2EDE7;
+      --creme-3:    #E8E0D6;
+      --rose:       #C9897A;
+      --rose-2:     #B5776A;
+      --rose-light: #F0DDD8;
+      --rose-btn:   #9F6155;
+      --rose-btn-2: #8A5247;
+      --dourado:    #B8986A;
+      --dourado-2:  #A8885A;
+      --terra:      #5C3D2E;
+      --terra-2:    #3D2518;
+      --text:       #2A1A10;
+      --text-2:     #6B4D3A;
+      --text-3:     #9C7B68;
+      --border:     rgba(90,60,40,0.1);
+      --border-2:   rgba(90,60,40,0.18);
+      --wa:         #25D366;
+      --radius:     10px;
+      --radius-lg:  20px;
+      --max-w:      1080px;
+      --transition: 0.22s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--creme);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,247,244,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--rose);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 16px; height: 16px; }
+
+    .logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--terra-2);
+      letter-spacing: 0.02em;
+    }
+
+    .logo-name span { color: var(--rose); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--text-2);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn-nav {
+      background: var(--rose-btn);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-nav:hover { background: var(--rose-btn-2); transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--terra-2);
+      border-radius: 2px;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      padding: 80px 48px 80px 0;
+    }
+
+    .hero-content { max-width: 480px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--rose);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 4.5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--terra-2);
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-2);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 400px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--rose-btn);
+      color: #fff;
+      padding: 16px 28px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-primary:hover { background: var(--rose-btn-2); transform: translateY(-2px); }
+
+    .btn-ghost {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color var(--transition);
+    }
+
+    .btn-ghost:hover { color: var(--text); }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat { display: flex; flex-direction: column; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-3);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero visual direita */
+    .hero-right {
+      background: var(--creme-2);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-right-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--rose-light) 0%, var(--creme-2) 60%);
+    }
+
+    .hero-visual-content {
+      position: relative;
+      z-index: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    /* Elemento decorativo central */
+    .hero-center-deco {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(201,137,122,0.1);
+      border: 1px solid rgba(201,137,122,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-center-deco::before {
+      content: '';
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(201,137,122,0.08);
+      border: 1px solid rgba(201,137,122,0.15);
+    }
+
+    .hero-center-icon {
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cards flutuantes no hero */
+    .hero-card-float {
+      background: rgba(250,247,244,0.95);
+      border: 1px solid var(--border-2);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .float-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .float-icon.rose { background: var(--rose-light); }
+    .float-icon.gold { background: rgba(184,152,106,0.15); }
+
+    .float-text strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terra-2);
+    }
+
+    .float-text span {
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+
+    /* ============ SEÇÃO GENÉRICA ============ */
+    section { padding: 96px 0; }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--rose);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 600;
+      color: var(--terra-2);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-2);
+      line-height: 1.8;
+      max-width: 480px;
+    }
+
+    .section-header { margin-bottom: 56px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-eyebrow { justify-content: center; }
+    .section-header.center .section-eyebrow::before { display: none; }
+    .section-header.center .section-desc { margin: 0 auto; }
+
+    /* ============ SERVIÇOS ============ */
+    .servicos { background: var(--creme-2); }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .servico-card {
+      background: var(--creme);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .servico-card:hover {
+      border-color: var(--rose);
+      transform: translateY(-3px);
+    }
+
+    .servico-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .servico-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--terra-2);
+      margin-bottom: 8px;
+    }
+
+    .servico-card p {
+      font-size: 0.82rem;
+      color: var(--text-2);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .servico-tag {
+      display: inline-block;
+      background: var(--rose-light);
+      color: var(--rose-2);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ============ DIFERENCIAIS ============ */
+    .diferenciais-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .dif-visual {
+      position: relative;
+    }
+
+    .dif-main-box {
+      background: var(--creme-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .dif-main-icon { font-size: 4rem; margin-bottom: 20px; }
+
+    .dif-main-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--terra-2);
+      margin-bottom: 8px;
+    }
+
+    .dif-main-box p {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+
+    .dif-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--rose);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(201,137,122,0.3);
+    }
+
+    .dif-badge strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .dif-badge span { font-size: 0.68rem; opacity: 0.85; }
+
+    .dif-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dif-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .dif-item-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--rose-light);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .dif-item-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--terra-2);
+      margin-bottom: 4px;
+    }
+
+    .dif-item-text span {
+      font-size: 0.82rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    /* ============ COMO FUNCIONA ============ */
+    .como { background: var(--creme-2); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: var(--border-2);
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      background: var(--creme);
+      border: 1px solid var(--border-2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--rose);
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step.active .step-num {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .step h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--terra-2);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 0.78rem;
+      color: var(--text-3);
+      line-height: 1.65;
+    }
+
+    /* ============ DEPOIMENTOS ============ */
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .dep-card {
+      background: var(--creme-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .dep-stars {
+      color: var(--dourado);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .dep-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--terra-2);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .dep-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dep-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--rose-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rose);
+      flex-shrink: 0;
+    }
+
+    .dep-name { font-size: 0.82rem; font-weight: 600; color: var(--terra-2); }
+    .dep-label { font-size: 0.72rem; color: var(--text-3); }
+
+    /* ============ LOCALIZAÇÃO ============ */
+    .localizacao { background: var(--creme-2); }
+
+    .loc-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .loc-items { display: flex; flex-direction: column; gap: 20px; }
+
+    .loc-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .loc-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--rose-light);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .loc-item strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terra-2);
+      margin-bottom: 3px;
+    }
+
+    .loc-item span {
+      font-size: 0.82rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    .map-box {
+      background: var(--creme-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-3);
+      font-size: 0.82rem;
+    }
+
+    .map-box span { font-size: 2rem; }
+
+    /* ============ CTA FINAL ============ */
+    .cta-final {
+      background: var(--terra-2);
+      text-align: center;
+    }
+
+    .cta-inner { padding: 80px 40px; position: relative; overflow: hidden; }
+
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(circle, rgba(201,137,122,0.12) 0%, transparent 65%);
+    }
+
+    .cta-inner .section-eyebrow {
+      color: rgba(240,221,216,0.6);
+      justify-content: center;
+    }
+
+    .cta-inner .section-eyebrow::before { background: rgba(240,221,216,0.4); }
+
+    .cta-inner .section-title { color: var(--creme); max-width: 500px; margin: 0 auto 16px; }
+
+    .cta-inner .section-desc {
+      color: rgba(250,247,244,0.6);
+      margin: 0 auto 40px;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--rose-btn);
+      color: #fff;
+      padding: 18px 40px;
+      border-radius: 100px;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-cta:hover { background: var(--rose-btn-2); transform: translateY(-2px); }
+
+    .cta-note {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: rgba(250,247,244,0.35);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--terra-2);
+      border-top: 1px solid rgba(250,247,244,0.08);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo .logo-name { color: var(--creme); }
+    .footer-copy { font-size: 0.75rem; color: rgba(250,247,244,0.35); margin-top: 4px; }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      color: rgba(250,247,244,0.4);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: rgba(250,247,244,0.7); }
+
+    /* ============ WHATSAPP FLOAT ============ */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wa-label {
+      background: var(--creme);
+      border: 1px solid var(--border-2);
+      padding: 10px 16px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .wa-btn {
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      background: var(--wa);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+      transition: transform var(--transition);
+    }
+
+    .wa-btn:hover { transform: scale(1.08); }
+
+
+    /* ============ RESPONSIVO ============ */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 24px !important; }
+      .hero-right { min-height: 300px; }
+      .nav-links, .btn-nav { display: none; }
+      .hamburger { display: flex; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .diferenciais-inner { grid-template-columns: 1fr; gap: 40px; }
+      .steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .steps::before { display: none; }
+      .depoimentos-grid { grid-template-columns: 1fr; }
+      .loc-inner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 64px 0; }
+      .hero-left { padding: 48px 24px !important; }
+      .steps { grid-template-columns: 1fr; }
+      .step { text-align: left; display: flex; align-items: flex-start; gap: 16px; }
+      .step-num { margin: 0; flex-shrink: 0; }
+      .cta-inner { padding: 56px 24px; }
+      .btn-cta { width: 100%; justify-content: center; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .wa-label { display: none; }
+    }
+
+    /* ============ ÍCONES ============ */
+    .ico { width: 1em; height: 1em; display: block; }
+    .hero-center-icon { color: var(--rose); }
+    .float-icon.rose { color: var(--rose-btn); }
+    .float-icon.gold { color: var(--dourado); }
+    .servico-icon { color: var(--rose-btn); font-size: 1.6rem; }
+    .dif-main-icon { color: var(--rose); }
+    .dif-main-icon .ico { margin: 0 auto; }
+    .dif-item-icon, .loc-icon { color: var(--rose-btn); }
+    .map-box span { color: var(--text-3); }
+
+    /* ============ FAIXA DE DEMONSTRAÇÃO ============ */
+    .demo-banner {
+      background: #6b4f2a;
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+    .demo-banner a { text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+    .hero { padding-top: 100px !important; }
+    @media (max-width: 420px) { .hero { padding-top: 118px !important; } }
+
+    /* ============ MENU MOBILE ============ */
+    @media (max-width: 900px) {
+      header.menu-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--creme);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 24px 16px;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      }
+      header.menu-open .nav-links a {
+        display: block;
+        padding: 14px 0;
+        font-size: 1rem;
+        color: var(--terra-2);
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <div class="demo-banner">Demonstração com empresa, avaliações e depoimentos fictícios, criada por <a href="../../">João Abdon</a> · <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero uma assim</a></div>
+    <nav class="container">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C12 3 7 7 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 7 12 3 12 3Z" fill="white" opacity="0.9"/>
+            <path d="M12 17V21" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-name">Espaço <span>Lumê</span></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+      </ul>
+
+      <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" class="btn-nav" rel="noopener">
+        Agendar agora
+      </a>
+
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" style="padding-top:72px;">
+    <div class="hero-left container" style="max-width:560px; margin-left:auto; padding-right:48px;">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Clínica de Estética · Salvador, BA</div>
+
+        <h1>
+          Cuidado que<br />
+          <em>ilumina</em> quem<br />
+          você já é.
+        </h1>
+
+        <p class="hero-desc">
+          No Espaço Lumê, cada procedimento é pensado para realçar sua beleza natural com técnica, carinho e resultado real. Sem padrões, sem exageros.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" class="btn-primary" rel="noopener">
+            <svg class="wa-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Agendar pelo WhatsApp
+          </a>
+          <a href="#servicos" class="btn-ghost">Ver serviços →</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">800+</span>
+            <span class="stat-label">Clientes atendidas</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">6+</span>
+            <span class="stat-label">Anos de experiência</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">5★</span>
+            <span class="stat-label">Avaliação no Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+      <div class="hero-center-deco">
+        <div class="hero-center-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C12 3 7 7 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 7 12 3 12 3Z" fill="currentColor" opacity="0.9"/><path d="M12 17V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="hero-visual-content">
+        <div class="hero-card-float">
+          <div class="float-icon rose"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></svg></div>
+          <div class="float-text">
+            <strong>Agenda disponível</strong>
+            <span>Resposta em até 5 minutos</span>
+          </div>
+        </div>
+        <div class="hero-card-float">
+          <div class="float-icon gold"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/></svg></div>
+          <div class="float-text">
+            <strong>+200 avaliações 5 estrelas</strong>
+            <span>Resultados que aparecem</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVIÇOS ====== -->
+  <section class="servicos" id="servicos">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-eyebrow">O que oferecemos</div>
+        <h2 class="section-title">Procedimentos para<br />realçar sua beleza</h2>
+        <p class="section-desc">Cada serviço é executado com produtos selecionados e técnicas atualizadas para garantir o melhor resultado.</p>
+      </div>
+
+      <div class="servicos-grid">
+        <div class="servico-card">
+          <div class="servico-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></svg></div>
+          <h3>Limpeza de Pele</h3>
+          <p>Tratamento completo para remover impurezas, desobstruir poros e renovar a aparência da pele. Indicado para todos os tipos.</p>
+          <span class="servico-tag">Facial</span>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+          <h3>Design de Sobrancelha</h3>
+          <p>Modelagem personalizada que valoriza o traço natural do seu rosto. Com henna ou brow lamination para duração extra.</p>
+          <span class="servico-tag">Rosto</span>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+          <h3>Skincare Personalizado</h3>
+          <p>Protocolo criado especialmente para sua pele, com ativos e produtos de alto desempenho. Resultado visível já na primeira sessão.</p>
+          <span class="servico-tag">Tratamento</span>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3.5"/><circle cx="17.5" cy="12" r="3.5"/><circle cx="12" cy="17.5" r="3.5"/><circle cx="6.5" cy="12" r="3.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
+          <h3>Depilação</h3>
+          <p>Cera, linha ou laser — escolha o método ideal para você. Ambiente confortável, higiene impecável e profissional especializada.</p>
+          <span class="servico-tag">Corpo</span>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+          <h3>Massagem Relaxante</h3>
+          <p>Sessões pensadas para aliviar tensões, melhorar a circulação e proporcionar bem-estar de verdade. Você merece.</p>
+          <span class="servico-tag">Relaxamento</span>
+        </div>
+        <div class="servico-card">
+          <div class="servico-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
+          <h3>Manicure & Pedicure</h3>
+          <p>Cuidado completo para mãos e pés com acabamento impecável. Esmaltes de qualidade e esmaltação em gel disponíveis.</p>
+          <span class="servico-tag">Unhas</span>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:40px;">
+        <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" class="btn-ghost" style="display:inline-flex; color:var(--text-2);" rel="noopener">
+          Dúvidas sobre algum serviço? Fale conosco →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DIFERENCIAIS ====== -->
+  <section id="diferenciais">
+    <div class="container">
+      <div class="diferenciais-inner">
+
+        <div class="dif-visual">
+          <div class="dif-main-box">
+            <div class="dif-main-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C12 3 7 7 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 7 12 3 12 3Z" fill="currentColor" opacity="0.9"/><path d="M12 17V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3>Ambiente pensado para você</h3>
+            <p>Espaço acolhedor, climatizado e discreto para que você se sinta à vontade do início ao fim do atendimento.</p>
+          </div>
+          <div class="dif-badge">
+            <strong>6+</strong>
+            <span>anos de<br/>experiência</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow">Por que escolher o Lumê</div>
+          <h2 class="section-title">Mais que estética,<br />é cuidado de verdade.</h2>
+
+          <div class="dif-lista">
+            <div class="dif-item">
+              <div class="dif-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+              <div class="dif-item-text">
+                <strong>Atendimento personalizado</strong>
+                <span>Cada cliente é única. Avaliamos sua pele e suas necessidades antes de qualquer procedimento.</span>
+              </div>
+            </div>
+            <div class="dif-item">
+              <div class="dif-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div class="dif-item-text">
+                <strong>Produtos de qualidade</strong>
+                <span>Trabalhamos apenas com marcas profissionais e produtos dermatologicamente testados.</span>
+              </div>
+            </div>
+            <div class="dif-item">
+              <div class="dif-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div class="dif-item-text">
+                <strong>Horários flexíveis</strong>
+                <span>Atendemos de segunda a sábado em horários que se encaixam na sua rotina.</span>
+              </div>
+            </div>
+            <div class="dif-item">
+              <div class="dif-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+              <div class="dif-item-text">
+                <strong>Agendamento pelo WhatsApp</strong>
+                <span>Sem filas, sem espera. Marque seu horário em segundos direto pelo WhatsApp.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== COMO FUNCIONA ====== -->
+  <section class="como">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-eyebrow">Processo</div>
+        <h2 class="section-title">Como funciona<br />seu atendimento</h2>
+        <p class="section-desc">Do primeiro contato até sair do Lumê se sentindo renovada. Simples assim.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Fale no WhatsApp</h3>
+            <p>Manda uma mensagem e respondemos em minutos para entender o que você precisa.</p>
+          </div>
+        </div>
+        <div class="step active">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Escolha o horário</h3>
+            <p>Verificamos a agenda e você escolhe o dia e horário que ficam melhor para você.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Venha nos conhecer</h3>
+            <p>Chegue no horário combinado. Ambiente acolhedor e atendimento personalizado te esperam.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Saia renovada</h3>
+            <p>Resultado visível e cuidado de verdade. Você vai querer voltar sempre.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:52px;">
+        <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" class="btn-primary" rel="noopener">
+          <svg class="wa-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Agendar meu horário agora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DEPOIMENTOS ====== -->
+  <section id="depoimentos">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-eyebrow">Depoimentos</div>
+        <h2 class="section-title">O que nossas clientes dizem</h2>
+        <p class="section-desc">Resultados reais de clientes reais. Veja o que elas falam sobre o Espaço Lumê.</p>
+      </div>
+
+      <div class="depoimentos-grid">
+        <div class="dep-card">
+          <div class="dep-stars">★★★★★</div>
+          <p class="dep-text">"Fiz a limpeza de pele e fiquei encantada com o resultado. Minha pele nunca esteve tão bonita. O atendimento é incrível, muito cuidadoso e atencioso."</p>
+          <div class="dep-author">
+            <div class="dep-avatar">CM</div>
+            <div>
+              <div class="dep-name">Camila Mendes</div>
+              <div class="dep-label">Limpeza de pele</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dep-card">
+          <div class="dep-stars">★★★★★</div>
+          <p class="dep-text">"Faço o design de sobrancelha aqui há mais de 2 anos. Nunca quis mudar porque o resultado é sempre perfeito. Super recomendo para todas!"</p>
+          <div class="dep-author">
+            <div class="dep-avatar">TP</div>
+            <div>
+              <div class="dep-name">Tainá Pereira</div>
+              <div class="dep-label">Design de sobrancelha</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dep-card">
+          <div class="dep-stars">★★★★★</div>
+          <p class="dep-text">"O espaço é lindo, cheiroso e muito aconchegante. Me sinto em paz quando estou lá. O skincare que fizeram para mim transformou minha pele em 3 sessões."</p>
+          <div class="dep-author">
+            <div class="dep-avatar">RL</div>
+            <div>
+              <div class="dep-name">Renata Lima</div>
+              <div class="dep-label">Skincare personalizado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== LOCALIZAÇÃO ====== -->
+  <section class="localizacao" id="localizacao">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Onde estamos</div>
+        <h2 class="section-title">Venha nos visitar<br />em Salvador</h2>
+        <p class="section-desc">Localização central e de fácil acesso. Estacionamento disponível nas proximidades.</p>
+      </div>
+
+      <div class="loc-inner">
+        <div class="loc-items">
+          <div class="loc-item">
+            <div class="loc-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <strong>Endereço</strong>
+              <span>Rua Exemplo, 456 — Pituba, Salvador — BA</span>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <strong>Horários</strong>
+              <span>Segunda a sexta: 9h às 19h<br />Sábado: 9h às 16h</span>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>(71) 90000-0000 · número de exemplo</span>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+            <div>
+              <strong>Instagram</strong>
+              <span>@espacolume.salvador</span>
+            </div>
+          </div>
+
+          <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" class="btn-primary" style="width:fit-content; margin-top:8px;" rel="noopener">
+            <svg class="wa-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Agendar agora
+          </a>
+        </div>
+
+        <div class="map-box">
+          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
+          <p>Mapa interativo</p>
+          <p style="font-size:0.72rem; color:var(--text-3);">Google Maps inserido aqui</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA FINAL ====== -->
+  <section class="cta-final">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-eyebrow">Pronta para começar?</div>
+        <h2 class="section-title">Você merece se<br />sentir luminosa.</h2>
+        <p class="section-desc">Agende seu horário agora pelo WhatsApp. Respondemos em minutos — sem complicação, sem espera.</p>
+        <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" class="btn-cta" rel="noopener">
+          <svg class="wa-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Quero agendar meu horário
+        </a>
+        <p class="cta-note">Resposta em até 5 minutos · Segunda a sábado</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <div class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3C12 3 7 7 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 7 12 3 12 3Z" fill="white" opacity="0.9"/>
+                <path d="M12 17V21" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="logo-name">Espaço <span>Lumê</span></span>
+          </div>
+          <p class="footer-copy">© 2026 Espaço Lumê · Página demonstrativa</p>
+        </div>
+        <div class="footer-links">
+          <a href="#servicos">Serviços</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#localizacao">Localização</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== WHATSAPP FLOAT ====== -->
+  <div class="wa-float">
+    <div class="wa-label">Agendar agora</div>
+    <a href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20do%20Espa%C3%A7o%20Lum%C3%AA%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" class="wa-btn" aria-label="Falar no WhatsApp" rel="noopener">
+      <svg class="wa-ico" viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    </a>
+  </div>
+
+
+  <script>
+    (function () {
+      var header = document.querySelector('header');
+      var btn = header.querySelector('.hamburger');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Abrir menu');
+      btn.addEventListener('click', function () {
+        var open = header.classList.toggle('menu-open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      });
+      header.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          header.classList.remove('menu-open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

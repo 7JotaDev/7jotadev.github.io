@@ -9,8 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="João Abdon | Desenvolvedor web full stack">
 <meta property="og:description" content="Sites para negócios locais e sistemas web, do banco de dados ao site no ar. Salvador, BA.">
-<!-- Quando o site tiver endereço, troque "og.jpg" pelo endereço completo, por exemplo https://seusite.com/og.jpg -->
 <meta property="og:image" content="https://7jotadev.github.io/og.jpg">
+<meta property="og:url" content="https://7jotadev.github.io/">
+<link rel="canonical" href="https://7jotadev.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
@@ -115,7 +116,7 @@
   .marca-site .nome span { color: var(--lilas); }
   .menu { display: flex; gap: 1.75rem; margin: 0 0 0 auto; list-style: none; padding: 0; }
   .menu a {
-    font: 600 .8125rem/1 var(--texto); text-transform: uppercase; letter-spacing: .08em;
+    font: 600 .8125rem/1 var(--texto); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
     text-decoration: none; color: var(--cinza); padding: .5rem 0; display: inline-block; position: relative;
     transition: color .25s;
   }
@@ -125,7 +126,10 @@
   }
   .menu a:hover, .menu a.ativo { color: var(--nevoa); }
   .menu a.ativo::after { transform: translateX(-50%) scale(1); }
-  .cabecalho .botao { min-height: 44px; padding: 0 1.1rem; border-color: var(--roxo-vivo); }
+  .cabecalho .botao { min-height: 44px; padding: 0 1.1rem; border-color: var(--roxo-vivo); white-space: nowrap; flex: none; }
+  @media (max-width: 1240px) { .menu { gap: 1.2rem; } .cabecalho .conteudo { gap: 1.25rem; } }
+  .cabecalho.rolou .menu { gap: 1.2rem; }
+  .cabecalho.rolou .conteudo { gap: 1.25rem; }
   .cabecalho.rolou .botao { background: var(--roxo); border-color: var(--roxo); color: #fff; }
   .abrir-menu {
     display: none; margin-left: auto; width: 44px; height: 44px;
@@ -212,7 +216,7 @@
   }
   @keyframes lasca-cima { to { transform: translate(.05em, -.07em) rotate(-2.2deg); } }
   @keyframes lasca-baixo { to { transform: translate(-.03em, .05em) rotate(1.4deg); } }
-  .abre { max-width: 40rem; margin: 1.4rem 0 0; color: var(--cinza); font-size: 1.125rem; }
+  .abre { max-width: 40rem; margin: 1.4rem 0 0; color: var(--cinza); font-size: 1.125rem; text-wrap: pretty; }
 
   /* ---------- hero ---------- */
   .hero {
@@ -410,19 +414,73 @@
   .ferramentas li { display: flex; align-items: flex-start; gap: .6rem; }
   .ferramentas li::before { content: ""; width: .4rem; height: .4rem; margin-top: .62em; border-radius: 50%; background: var(--roxo-vivo); flex: none; }
 
-  /* ---------- faixa ---------- */
-  .faixa-destaque { padding-block: clamp(2rem, 5vw, 3.5rem) var(--respiro); }
-  .faixa-destaque .bloco {
-    position: relative; overflow: hidden;
-    background: linear-gradient(120deg, var(--roxo) 0%, #5b21b6 100%);
-    clip-path: polygon(0 3%, 100% 0, 99% 97%, 1% 100%);
-    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.75rem, 6vw, 4.5rem);
-    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: center;
+  /* ---------- sites para negócios ---------- */
+  .servicos { background: linear-gradient(to bottom, transparent, rgba(24, 16, 38, .6) 10rem, rgba(24, 16, 38, .6) calc(100% - 10rem), transparent); }
+  .comparar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .comparar > div { border: 1px solid var(--linha); border-radius: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .comparar .so-insta { background: rgba(255, 255, 255, .02); }
+  .comparar .com-pagina { background: linear-gradient(150deg, rgba(124, 58, 237, .3), rgba(124, 58, 237, .08)); border-color: var(--roxo); }
+  .comparar h3 { font-size: 1.6rem; }
+  .comparar .so-insta h3 { color: var(--cinza); }
+  .comparar ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .9rem; }
+  .comparar li { display: flex; align-items: flex-start; gap: .75rem; }
+  .comparar .so-insta li { color: var(--cinza); }
+  .comparar li svg { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .2em; }
+  .comparar .so-insta svg { color: #8a7f9c; }
+  .comparar .com-pagina svg { color: var(--lilas); }
+  .bloco-titulo { margin-top: clamp(4rem, 8vw, 6rem); }
+  .bloco-titulo h3 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1; text-wrap: balance; }
+  .bloco-titulo p { margin: .9rem 0 0; color: var(--cinza); max-width: 40rem; text-wrap: pretty; }
+  .passos { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: passo; }
+  .passos li { position: relative; padding-top: 1.5rem; border-top: 1px solid var(--linha); counter-increment: passo; }
+  .passos li::before { content: counter(passo, decimal-leading-zero); display: block; font: 400 3.25rem/1 var(--titulo); color: transparent; -webkit-text-stroke: 1.2px var(--lilas); }
+  .passos li::after { content: ""; position: absolute; left: 0; top: -1px; width: 2.5rem; height: 2px; background: var(--roxo-vivo); }
+  .passos h4 { font: 400 1.35rem/1.05 var(--titulo); text-transform: uppercase; margin: 1rem 0 0; }
+  .passos p { margin: .5rem 0 0; color: var(--cinza); font-size: 1rem; }
+
+  /* ---------- preços ---------- */
+  .planos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3.5rem; align-items: stretch; }
+  .plano { position: relative; display: flex; flex-direction: column; background: var(--noite); border: 1px solid var(--linha); border-radius: 1rem; padding: clamp(1.5rem, 3vw, 2rem); }
+  .plano.recomendado { background: linear-gradient(150deg, var(--roxo) 0%, #4c1d95 100%); border-color: transparent; box-shadow: 0 24px 50px -24px rgba(124, 58, 237, .8); transform: translateY(-.75rem); }
+  .plano .marca-plano {
+    position: absolute; top: -.85rem; right: 1.25rem; background: var(--nevoa); color: #120d1b;
+    font: 600 .75rem/1 var(--texto); text-transform: uppercase; letter-spacing: .1em; padding: .5rem .75rem; border-radius: 999px;
   }
-  .faixa-destaque .rotulo { color: #fff; opacity: .85; }
-  .faixa-destaque h2 { font-size: clamp(2.4rem, 5vw, 4rem); color: #fff; }
-  .faixa-destaque p:not(.rotulo) { color: rgba(255, 255, 255, .88); margin: 1rem 0 0; max-width: 32rem; }
-  .faixa-destaque .acao { position: relative; z-index: 1; justify-self: end; }
+  .plano h3 { font-size: 1.5rem; }
+  .plano .preco { margin: 1.1rem 0 0; font: 400 clamp(2.8rem, 5vw, 3.6rem)/1 var(--titulo); }
+  .plano .preco small { font: 600 .9375rem/1 var(--texto); color: var(--cinza); margin-left: .25rem; }
+  .plano .preco small.desde { display: block; margin: 0 0 .35rem; font: 600 .8125rem/1 var(--texto); text-transform: uppercase; letter-spacing: .1em; }
+  .plano .obs { margin: .5rem 0 0; font: 500 .75rem/1.4 var(--mono); color: var(--lilas); }
+  .plano.recomendado .obs, .plano.recomendado .preco small { color: rgba(255, 255, 255, .88); }
+  .plano ul { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--linha); display: grid; gap: .65rem; }
+  .plano.recomendado ul { border-top-color: rgba(255, 255, 255, .28); }
+  .plano li { position: relative; padding-left: 1.3rem; font-size: 1rem; }
+  .plano li::before { content: ""; position: absolute; left: 0; top: .55em; width: .5rem; height: .5rem; background: var(--roxo-vivo); transform: rotate(45deg); }
+  .plano.recomendado li::before { background: #fff; }
+  .plano .acao-plano { margin-top: auto; padding-top: 1.75rem; }
+  .plano .botao { width: 100%; justify-content: center; }
+  .nota-precos { margin: 2rem 0 0; color: var(--cinza); font-size: .9375rem; }
+  .nota-precos a { color: var(--lilas); }
+
+  /* ---------- perguntas frequentes ---------- */
+  .perguntas .conteudo { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .perguntas .lado { position: sticky; top: 7rem; }
+  .perguntas .lado .botao { margin-top: 2rem; }
+  .faq { border-top: 1px solid var(--linha); }
+  .faq details { border-bottom: 1px solid var(--linha); }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.25rem 0; font: 600 1.0625rem/1.4 var(--texto); transition: color .2s;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--lilas); }
+  .faq .mais {
+    flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--linha); display: grid; place-items: center;
+    transition: transform .3s, background-color .3s, border-color .3s;
+  }
+  .faq .mais svg { width: .8rem; height: .8rem; }
+  .faq details[open] .mais { transform: rotate(45deg); background: var(--roxo); border-color: var(--roxo); }
+  .faq details p { margin: 0 0 1.4rem; color: var(--cinza); max-width: 40rem; }
 
   /* ---------- contato ---------- */
   .contato { background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .7) 12rem); text-align: center; padding-block: var(--respiro); position: relative; overflow: hidden; }
@@ -434,7 +492,8 @@
   .contato h2 { font-size: clamp(3.2rem, 9vw, 7rem); }
   .contato .abre { margin-inline: auto; }
   .contato .botao { margin-top: 2.25rem; }
-  .redes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .contato .resposta { margin: 1.25rem 0 0; color: var(--cinza); font-size: .9375rem; }
+  .redes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; list-style: none; padding: 0; margin: 2rem 0 0; }
   .redes a { color: var(--cinza); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
   .redes a:hover { color: var(--nevoa); }
   .rodape {
@@ -507,8 +566,11 @@
     .praticas li, .praticas li:not(:nth-child(3n + 1)) { padding: 1.5rem 1.25rem 1.5rem 0; border-left: 0; }
     .praticas li:nth-child(2n) { padding-left: 1.25rem; border-left: 1px solid var(--linha); }
     .ferramentas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .faixa-destaque .bloco { grid-template-columns: minmax(0, 1fr); }
-    .faixa-destaque .acao { justify-self: start; }
+    .comparar, .perguntas .conteudo { grid-template-columns: minmax(0, 1fr); }
+    .perguntas .lado { position: static; }
+    .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+    .planos { grid-template-columns: minmax(0, 1fr); max-width: 32rem; gap: 2rem; }
+    .plano.recomendado { transform: none; }
     .retrato { max-width: 18rem; }
   }
   @media (max-width: 600px) {
@@ -522,6 +584,7 @@
     .praticas li, .praticas li:nth-child(2n) { padding: 1.5rem 0; border-left: 0; }
     .vitrine .celular { width: 30%; left: -2%; }
     .etiqueta { right: -.5rem; }
+    .passos { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -546,6 +609,8 @@
     </button>
     <ul class="menu" id="menu">
       <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#precos">Preços</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#como-trabalho">Como trabalho</a></li>
       <li><a href="#contato">Contato</a></li>
@@ -571,7 +636,7 @@
       <p class="apoio surge">Crio sites que trazem clientes para negócios locais e sistemas web completos, com <strong>React</strong>, <strong>Next.js</strong>, <strong>TypeScript</strong> e <strong>PostgreSQL</strong>.</p>
       <p class="selo surge">
         <span class="ponto" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        Salvador, BA. Fundador da Raiz Digital
+        Salvador, BA. Aberto a projetos e vagas
       </p>
       <div class="acoes surge">
         <a class="botao botao-cheio" href="#projetos">Ver projetos
@@ -611,7 +676,7 @@
         <div>
           <p class="rotulo">Projeto principal</p>
           <h2 id="titulo-principal">Pelotão <span class="destaque correr">Valeria Runners</span></h2>
-          <p class="abre">Site de um grupo de corrida de rua de Salvador, feito pela Raiz Digital e no ar com domínio próprio. Ele é a porta de entrada do pelotão: quem chega pelo Instagram encontra os próximos treinos, se inscreve e entra no grupo em poucos toques.</p>
+          <p class="abre">Site de um grupo de corrida de rua de Salvador, que criei e coloquei no ar com domínio próprio. Ele é a porta de entrada do pelotão: quem chega pelo Instagram encontra os próximos treinos, se inscreve e entra no grupo em poucos toques.</p>
         </div>
         <a class="botao botao-cheio" href="https://valeriarunners.com.br" target="_blank" rel="noopener">Ver o site no ar
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -652,7 +717,7 @@
         <div class="ficha">
           <dl>
             <div><dt>Cliente</dt><dd>Pelotão Valeria Runners, Salvador (BA)</dd></div>
-            <div><dt>Meu papel</dt><dd>Projeto feito pela Raiz Digital, do layout à publicação no domínio do grupo.</dd></div>
+            <div><dt>Meu papel</dt><dd>Do layout à publicação no domínio do grupo.</dd></div>
             <div><dt>Feito com</dt><dd>
               <ul class="chips">
                 <li>React</li><li>Vite</li><li>model-viewer (3D)</li><li>Vercel</li><li>Domínio próprio</li>
@@ -713,17 +778,148 @@
       </article>
 
       <article class="cartao">
-        <div class="imagem"><img src="img/raiz-digital.webp" width="1200" height="750" loading="lazy" alt="Página inicial da Raiz Digital, com o título Sites que levam o cliente direto para o seu WhatsApp e o projeto Valeria Runners no notebook e no celular"></div>
+        <div class="imagem"><img src="img/demo-autoescola.webp" width="1200" height="750" loading="lazy" alt="Página da Auto Escola Conduzir, uma autoescola fictícia, com o botão para falar no WhatsApp"></div>
         <div class="corpo">
-          <p class="tipo">Minha agência</p>
-          <h3>Raiz Digital</h3>
-          <p>Site da agência que fundei em Salvador. Mostra projeto real, demonstrações por ramo de negócio e leva o visitante direto para o WhatsApp.</p>
-          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Netlify</li></ul>
+          <p class="tipo">Demonstração, empresa fictícia</p>
+          <h3>Auto Escola Conduzir</h3>
+          <p>Página de captação de alunos para autoescola: categorias de CNH, como funciona, localização e botão direto para o WhatsApp. Pensada para aparecer em buscas da região.</p>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO local</li></ul>
           <div class="links">
-            <a href="https://raizdigital71.netlify.app" target="_blank" rel="noopener">Ver o site</a>
+            <a href="demos/autoescola-conduzir/" target="_blank" rel="noopener">Ver demonstração</a>
           </div>
         </div>
       </article>
+
+      <article class="cartao">
+        <div class="imagem"><img src="img/demo-espaco-lume.webp" width="1200" height="750" loading="lazy" alt="Página do Espaço Lumê, uma clínica de estética fictícia, com os serviços e o botão de agendamento"></div>
+        <div class="corpo">
+          <p class="tipo">Demonstração, empresa fictícia</p>
+          <h3>Espaço Lumê</h3>
+          <p>Página de agendamento para clínica de estética: serviços, diferenciais, localização e botão direto para o WhatsApp.</p>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="links">
+            <a href="demos/espaco-lume/" target="_blank" rel="noopener">Ver demonstração</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== sites para negócios ===== -->
+  <section class="secao servicos" id="servicos" aria-labelledby="titulo-servicos">
+    <div class="conteudo">
+      <p class="rotulo">Sites para negócios</p>
+      <h2 id="titulo-servicos">Sites que levam o cliente <span class="destaque">ao seu WhatsApp.</span></h2>
+      <p class="abre">Faço landing pages e sites para negócios locais: a página mostra o que você faz, passa confiança e leva quem visita direto para uma conversa com você.</p>
+      <ul class="fatos">
+        <li>Entrega em 7 dias úteis</li>
+        <li>A partir de R$&nbsp;800</li>
+        <li>Salvador e todo o Brasil</li>
+      </ul>
+
+      <div class="comparar">
+        <div class="so-insta">
+          <h3>Só com Instagram</h3>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>O cliente rola o feed procurando preço, endereço e horário.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Quantas pessoas veem seus posts depende do algoritmo.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Quem pesquisa o seu serviço no Google não encontra você.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Cada pessoa pergunta a mesma coisa no direct.</span></li>
+          </ul>
+        </div>
+        <div class="com-pagina">
+          <h3>Com uma página sua</h3>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Serviços, preços, localização e horários em uma tela só.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Um endereço seu para a bio, anúncios, Google e cartão de visita.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A página pode aparecer para quem busca o serviço na sua região.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Um botão leva direto ao seu WhatsApp, com a mensagem pronta.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bloco-titulo">
+        <h3>Do contato ao site no ar em 7 dias úteis</h3>
+        <p>Tudo pelo WhatsApp. Você acompanha cada etapa e aprova antes de a página ir ao ar.</p>
+      </div>
+      <ol class="passos">
+        <li>
+          <h4>Você me chama</h4>
+          <p>Manda uma mensagem no WhatsApp. Conversamos sobre o seu negócio, o que você precisa e o que espera do projeto.</p>
+        </li>
+        <li>
+          <h4>Briefing rápido</h4>
+          <p>Envio um formulário curto com perguntas sobre o negócio, cores, diferenciais e informações de contato.</p>
+        </li>
+        <li>
+          <h4>Crio sua página</h4>
+          <p>Desenvolvo a página com a sua identidade visual e o botão de WhatsApp sempre à mão.</p>
+        </li>
+        <li>
+          <h4>Entrego no ar</h4>
+          <p>Você revisa, aprova os ajustes e a página vai ao ar no domínio registrado no seu nome.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== preços ===== -->
+  <section class="secao" id="precos" aria-labelledby="titulo-precos">
+    <div class="conteudo">
+      <p class="rotulo">Preços</p>
+      <h2 id="titulo-precos">Valor fechado, <span class="destaque">sem surpresa.</span></h2>
+      <p class="abre">Você recebe o valor fechado antes de começar e paga em duas partes: metade no início e metade quando o site vai ao ar.</p>
+      <div class="planos">
+        <article class="plano">
+          <h3>Landing page</h3>
+          <p class="preco"><small class="desde">a partir de</small>R$&nbsp;800</p>
+          <p class="obs">Preço de lançamento</p>
+          <ul>
+            <li>Página única de captação</li>
+            <li>Funciona bem no celular</li>
+            <li>Botão de WhatsApp fixo</li>
+            <li>SEO básico configurado</li>
+            <li>Entrega em 7 dias úteis</li>
+            <li>1 rodada de ajustes</li>
+          </ul>
+          <div class="acao-plano">
+            <a class="botao botao-linha" href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20uma%20landing%20page%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </article>
+        <article class="plano recomendado">
+          <p class="marca-plano">Recomendado</p>
+          <h3>Site institucional</h3>
+          <p class="preco"><small class="desde">a partir de</small>R$&nbsp;1.200</p>
+          <p class="obs">Preço de lançamento</p>
+          <ul>
+            <li>Até 4 páginas</li>
+            <li>Funciona bem no celular</li>
+            <li>Botão de WhatsApp fixo</li>
+            <li>Google Maps integrado</li>
+            <li>SEO básico completo</li>
+            <li>2 rodadas de ajustes</li>
+          </ul>
+          <div class="acao-plano">
+            <a class="botao botao-escuro" href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20institucional%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </article>
+        <article class="plano">
+          <h3>Manutenção mensal</h3>
+          <p class="preco"><small class="desde">depois da entrega</small>R$&nbsp;97<small>/mês</small></p>
+          <p class="obs">Cancele quando quiser</p>
+          <ul>
+            <li>Hospedagem garantida</li>
+            <li>Até 2 alterações por mês</li>
+            <li>Backup mensal</li>
+            <li>Suporte pelo WhatsApp</li>
+            <li>Relatório de visitas</li>
+          </ul>
+          <div class="acao-plano">
+            <a class="botao botao-linha" href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20saber%20da%20manuten%C3%A7%C3%A3o%20mensal." target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </article>
+      </div>
+      <p class="nota-precos">Orçamento sem compromisso, respondido no mesmo dia útil. Pix ou cartão parcelado. Domínio e hospedagem são à parte: veja as <a href="#perguntas">perguntas frequentes</a>.</p>
     </div>
   </section>
 
@@ -738,12 +934,12 @@
         <p class="rotulo">Sobre mim</p>
         <h2 id="titulo-sobre">Entre o código e <span class="destaque marca">o negócio.</span></h2>
         <p>Sou o João, desenvolvedor web em Salvador (BA). No dia a dia trabalho com <strong>e‑commerce e marketplaces</strong>: integrações, automação de processos e catálogo de produtos. O CatalogFlow nasceu desse trabalho.</p>
-        <p>Também sou o fundador da <strong>Raiz Digital</strong>, onde faço sites para negócios locais da cidade, como o do Pelotão Valeria Runners. Antes de escrever a primeira linha, quero entender como o cliente vende: site bom é o que faz o telefone tocar.</p>
+        <p>Também faço <strong>sites para negócios locais</strong>, como o do Pelotão Valeria Runners. Atendo Salvador e outras cidades, à distância, e você fala direto comigo, do briefing à entrega. Antes de escrever a primeira linha, quero entender como o cliente vende: site bom é o que faz o telefone tocar.</p>
         <ul class="fatos">
           <li>Salvador, BA</li>
           <li>Full stack</li>
           <li>E-commerce e marketplaces</li>
-          <li>Fundador da Raiz Digital</li>
+          <li>Sites para negócios locais</li>
         </ul>
       </div>
     </div>
@@ -817,20 +1013,48 @@
     </div>
   </section>
 
-  <!-- ===== faixa de destaque ===== -->
-  <section class="faixa-destaque" aria-labelledby="titulo-faixa">
+  <!-- ===== perguntas frequentes ===== -->
+  <section class="secao perguntas" id="perguntas" aria-labelledby="titulo-perguntas">
     <div class="conteudo">
-      <div class="bloco">
-        <div>
-          <p class="rotulo">Para negócios de Salvador</p>
-          <h2 id="titulo-faixa">Precisa de um site que traga clientes?</h2>
-          <p>Pela Raiz Digital eu faço landing pages e sites que mostram o que você faz e levam quem visita direto para o seu WhatsApp.</p>
-        </div>
-        <div class="acao">
-          <a class="botao botao-escuro" href="https://raizdigital71.netlify.app" target="_blank" rel="noopener">Conhecer a Raiz Digital
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
+      <div class="lado">
+        <p class="rotulo">Perguntas frequentes</p>
+        <h2 id="titulo-perguntas">Antes de <span class="destaque">começar.</span></h2>
+        <p class="abre">Se a sua dúvida não estiver aqui, me pergunta no WhatsApp.</p>
+        <a class="botao botao-linha" href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20seu%20portf%C3%B3lio%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20site." target="_blank" rel="noopener">Tirar uma dúvida</a>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Em quanto tempo minha página fica pronta?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>O prazo padrão é de 7 dias úteis, contados a partir do momento em que recebo todas as informações e materiais do briefing.</p>
+        </details>
+        <details>
+          <summary>O domínio e a hospedagem estão incluídos?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>Domínio e hospedagem são cobrados à parte. A hospedagem entra no plano de manutenção mensal, e o domínio é registrado no nome do cliente.</p>
+        </details>
+        <details>
+          <summary>O que está incluso no valor?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>Desenvolvimento da página, botão de WhatsApp integrado, SEO básico e as rodadas de ajustes previstas no plano escolhido. Os detalhes de cada plano estão na seção de preços.</p>
+        </details>
+        <details>
+          <summary>Posso pedir alterações?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>Sim. Cada plano inclui rodadas de ajustes antes da entrega. Depois disso, alterações pontuais podem ser combinadas à parte ou entrar no plano de manutenção mensal.</p>
+        </details>
+        <details>
+          <summary>A página funciona no celular?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>Sim. Todas as páginas são responsivas e testadas no computador e no celular antes da entrega.</p>
+        </details>
+        <details>
+          <summary>Vou aparecer no Google?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>O SEO básico estrutura a página do jeito que os buscadores entendem, mas não garante uma posição específica no Google. O posicionamento depende da concorrência, do conteúdo, do Perfil da Empresa no Google e de um trabalho contínuo.</p>
+        </details>
+        <details>
+          <summary>Como funciona o pagamento?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>50% na entrada para começar o projeto e 50% na entrega. Aceito Pix à vista ou cartão de crédito parcelado; no parcelamento, as taxas da operadora são repassadas ao cliente.</p>
+        </details>
+        <details>
+          <summary>Posso contratar a manutenção depois?<span class="mais" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary>
+          <p>Sim. A manutenção mensal pode ser contratada a qualquer momento depois da entrega.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -840,15 +1064,14 @@
     <div class="conteudo">
       <p class="rotulo">Contato</p>
       <h2 id="titulo-contato">Vamos <span class="destaque">conversar?</span></h2>
-      <p class="abre">Um projeto, uma vaga ou uma ideia para tirar do papel: me chama.</p>
+      <p class="abre">Um site para o seu negócio, uma vaga ou uma ideia para tirar do papel: me chama.</p>
       <a class="botao botao-cheio" href="https://wa.me/5571982173039?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">Falar pelo WhatsApp
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
+      <p class="resposta">Respondo no mesmo dia útil. Atendo Salvador e todo o Brasil.</p>
       <ul class="redes">
         <li><a href="https://www.linkedin.com/in/jo%C3%A3o-abdon-370530249/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/7JotaDev" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://instagram.com/raiz.digital71" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://raizdigital71.netlify.app" target="_blank" rel="noopener">Raiz Digital</a></li>
       </ul>
     </div>
   </section>
@@ -890,7 +1113,7 @@
     var espiao = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) { visiveis[e.target.id] = e.isIntersecting; });
       var atual = null;
-      ['projetos', 'sobre', 'como-trabalho', 'contato'].forEach(function (id) { if (visiveis[id]) atual = atual || id; });
+      ['projetos', 'servicos', 'precos', 'sobre', 'como-trabalho', 'contato'].forEach(function (id) { if (visiveis[id]) atual = atual || id; });
       Object.keys(linksMenu).forEach(function (id) {
         var ativo = id === atual;
         linksMenu[id].classList.toggle('ativo', ativo);
