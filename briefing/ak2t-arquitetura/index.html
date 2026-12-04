@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing do site da AK2T Arquitetura</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Perguntas para montar o site da AK2T Arquitetura.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--tinta:#1c1626;--suave:#5b5368;--linha:#ddd3ea;--fundo:#f6f3fa;--roxo:#6d28d9;--roxo-claro:#ede4fb;--erro:#b42318}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--fundo);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--roxo);outline-offset:2px}
+.topo{background:#fff;border-bottom:1px solid var(--linha)}
+.topo .caixa{display:flex;align-items:center;gap:.75rem;padding-top:1rem;padding-bottom:1rem}
+.topo svg{width:2.25rem;height:2.25rem;flex:none}
+.topo b{font:400 1.25rem/1 Anton,sans-serif;letter-spacing:.01em}
+.topo span{display:block;font-size:.875rem;color:var(--suave)}
+.caixa{max-width:44rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+.abertura{padding:2.5rem 0 1rem}
+h1{font:400 clamp(2rem,6vw,2.75rem)/1.05 Anton,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.005em}
+.abertura p{color:var(--suave);margin:.9rem 0 0;max-width:38rem}
+.abertura .aviso{font-size:.9375rem;background:#fff;border:1px solid var(--linha);border-radius:.75rem;padding:.9rem 1rem;margin-top:1.25rem;color:var(--tinta)}
+form{padding-bottom:4rem}
+fieldset{border:0;margin:1.25rem 0 0;padding:1.5rem 1.25rem;background:#fff;border:1px solid var(--linha);border-radius:1rem}
+legend{float:left;width:100%;padding:0;margin:0 0 .25rem;font:400 1.4rem/1.1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+legend + *{clear:both}
+legend small{display:block;font:400 .9375rem/1.5 Archivo,sans-serif;text-transform:none;color:var(--suave);margin-top:.35rem;letter-spacing:0}
+.campo{margin-top:1.15rem}
+label,.rotulo{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.35rem}
+.dica{display:block;font-weight:400;color:var(--suave);font-size:.875rem;margin-top:.1rem}
+input[type=text],input[type=tel],input[type=email],input[type=url],textarea{
+  width:100%;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;border:1.5px solid var(--linha);border-radius:.6rem;padding:.7rem .8rem;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 0 3px var(--roxo-claro)}
+textarea{min-height:5.5rem;resize:vertical}
+textarea#premio{min-height:0}
+.opcoes{display:grid;gap:.5rem}
+.opcao{display:flex;align-items:flex-start;gap:.6rem;font-weight:400;font-size:1rem;margin:0;padding:.6rem .75rem;border:1.5px solid var(--linha);border-radius:.6rem;cursor:pointer}
+.opcao:has(input:checked){border-color:var(--roxo);background:var(--roxo-claro)}
+.opcao input{width:1.15rem;height:1.15rem;margin:.2rem 0 0;accent-color:var(--roxo);flex:none}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.erro-campo{display:none;color:var(--erro);font-size:.875rem;margin-top:.3rem}
+.invalido input,.invalido textarea{border-color:var(--erro)}
+.invalido .erro-campo{display:block}
+.link{color:var(--roxo);font-weight:600}
+.enviar{margin-top:1.5rem;background:var(--tinta);color:#fff;border-radius:1rem;padding:1.5rem 1.25rem}
+.enviar h2{font:400 1.4rem/1.1 Anton,sans-serif;text-transform:uppercase;margin:0}
+.enviar p{color:#e4ddef;margin:.5rem 0 0;font-size:.9375rem}
+.botoes{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+button{font:600 1rem/1 Archivo,sans-serif;border-radius:999px;padding:1rem 1.4rem;cursor:pointer;border:1.5px solid transparent;min-height:3rem}
+.principal{background:#25d366;color:#0b2b17}
+.principal:hover{background:#3ee07a}
+.secundario{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.secundario:hover{background:rgba(255,255,255,.1)}
+.status{margin-top:.9rem;font-size:.9375rem;color:#c9f5d9;min-height:1.4em}
+.rodape{text-align:center;color:var(--suave);font-size:.875rem;padding:0 0 2.5rem}
+.rodape a{color:var(--roxo)}
+@media (max-width:560px){.duas{grid-template-columns:1fr}fieldset{padding:1.25rem 1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="caixa"><svg class="logo" aria-hidden="true" focusable="false" viewBox="338 339 1370 1370"><rect x="338" y="339" width="1370" height="1370" rx="140" fill="#7c3aed"/><path d="M576.0 1017.5C569.3 1015.4 563.8 1010.2 560.4 1002.8L557.5 996.5L557.5 954.0L557.5 911.5L560.8 904.8C565.6 895.1 569.9 891.7 618.5 859.2C695.9 807.5 705.0 801.1 705.0 798.1C705.0 795.2 706.3 796.2 632.0 745.5C613.6 733.0 591.0 717.6 581.9 711.3C556.1 693.7 557.5 697.6 557.5 643.0C557.5 604.3 557.7 600.1 559.3 596.5C564.7 584.5 572.2 579.0 583.3 579.0C592.7 579.0 593.8 579.6 625.4 601.8C662.4 627.9 690.8 647.8 711.0 661.9C720.1 668.2 736.5 679.7 747.5 687.5C758.5 695.3 787.5 715.8 812.0 733.0C875.7 777.8 873.2 775.9 878.2 785.3C881.6 791.6 881.5 805.5 878.1 812.4C873.7 821.2 878.3 817.7 793.5 877.7C771.0 893.6 738.3 916.7 721.0 929.0C630.4 993.4 602.9 1012.5 597.3 1015.2C589.9 1018.7 582.3 1019.5 576.0 1017.5Z" fill="#c9a7ff"/><path d="M1187.0 1470.4C1101.6 1462.9 1032.7 1426.7 982.4 1363.0C970.7 1348.1 953.0 1320.0 953.0 1316.3C953.0 1315.4 959.4 1302.8 967.2 1288.1C975.0 1273.5 988.3 1248.5 996.8 1232.5C1005.3 1216.5 1017.1 1194.2 1023.2 1182.8L1034.2 1162.0L1038.1 1162.0C1046.0 1162.0 1057.2 1170.3 1060.9 1179.0C1062.3 1182.2 1063.4 1187.9 1064.1 1194.7C1066.1 1216.8 1071.5 1235.0 1081.2 1252.6C1117.1 1318.2 1198.7 1345.0 1265.2 1313.1C1307.0 1293.1 1336.9 1253.1 1344.4 1207.5C1345.9 1198.4 1346.1 1177.1 1345.8 971.5L1345.5 745.5L1342.5 740.1C1340.9 737.2 1337.6 733.1 1335.2 731.0C1328.0 724.6 1324.8 724.0 1298.8 724.0L1276.0 724.0L1276.0 721.6C1276.0 720.2 1277.3 715.6 1278.9 711.3C1286.1 691.6 1288.4 674.2 1287.7 642.9C1287.2 617.3 1285.9 607.0 1280.9 591.4C1279.3 586.4 1278.0 581.3 1278.0 580.1L1278.0 578.0L1371.8 578.2L1465.5 578.5L1471.1 581.3C1478.0 584.6 1484.3 591.2 1487.8 598.8L1490.5 604.5L1490.8 897.5C1491.1 1231.1 1491.5 1216.6 1482.4 1254.0C1454.8 1366.8 1358.9 1453.0 1243.5 1468.6C1232.9 1470.0 1196.2 1471.2 1187.0 1470.4ZM652.9 1468.4C641.0 1464.8 633.6 1453.3 634.2 1439.6L634.5 1431.5L647.9 1406.5C678.8 1349.0 718.7 1274.7 724.5 1264.0C732.2 1249.7 741.9 1231.9 784.0 1154.0C802.3 1120.2 825.8 1076.8 836.3 1057.5C846.8 1038.2 862.6 1009.0 871.5 992.5C880.4 976.0 892.2 954.2 897.7 944.0C903.3 933.8 916.8 908.9 927.7 888.5C938.7 868.1 953.5 840.9 960.5 828.0C1011.5 734.2 1014.0 729.4 1014.0 726.6L1014.0 724.0L963.1 724.0L912.2 724.0L907.4 720.7C902.3 717.3 883.8 704.4 838.0 672.5C781.1 632.8 734.1 600.1 721.8 591.6C711.3 584.5 709.0 582.4 709.0 580.4L709.0 578.0L943.8 578.0C1192.4 578.0 1182.9 577.9 1192.0 582.5C1203.0 588.1 1212.1 598.5 1216.9 610.9C1219.3 617.2 1219.4 618.6 1219.8 642.1C1220.3 679.0 1220.7 677.6 1201.7 712.8C1165.0 780.9 1123.9 856.8 1084.0 930.0C977.2 1126.0 980.3 1120.4 928.5 1216.5C911.9 1247.3 884.5 1298.1 871.5 1322.0C868.1 1328.3 856.3 1350.2 845.3 1370.5C834.3 1390.8 821.7 1414.0 817.3 1422.0C812.9 1430.0 807.5 1440.4 805.2 1445.2C800.2 1455.6 793.9 1462.4 785.5 1466.6L779.5 1469.5L718.5 1469.7C667.7 1469.9 656.7 1469.6 652.9 1468.4Z" fill="#ffffff"/></svg><div><b>João Abdon</b><span>Briefing do site da AK2T Arquitetura</span></div></div>
+</header>
+
+<main class="caixa">
+  <section class="abertura">
+    <h1>Vamos montar o site da AK2T</h1>
+    <p>Algumas respostas já vêm preenchidas com o que está na prévia e no Instagram de vocês. É só conferir e corrigir o que precisar. Leva uns 10 minutos.</p>
+    <p class="aviso">No fim, o botão verde manda tudo para o meu WhatsApp. As respostas não ficam guardadas em nenhum servidor, só neste aparelho até vocês enviarem. As fotos vão por um link do Google Drive.</p>
+  </section>
+
+  <form id="briefing" novalidate>
+    <fieldset>
+      <legend>1. Contato<small>Quem acompanha o projeto e o número que vai nos botões do site.</small></legend>
+      <div class="campo" data-obrigatorio>
+        <label for="nome">Nome de quem está respondendo</label>
+        <input type="text" id="nome" name="Nome de quem respondeu" autocomplete="name">
+        <span class="erro-campo">Escreva o seu nome.</span>
+      </div>
+      <div class="campo" data-obrigatorio>
+        <label for="whatsapp">WhatsApp para os botões do site<span class="dica">É para esse número que os clientes vão mandar mensagem.</span></label>
+        <input type="tel" id="whatsapp" name="WhatsApp do site" inputmode="tel" autocomplete="tel" placeholder="(71) 9 0000-0000">
+        <span class="erro-campo">Coloque o número com DDD.</span>
+      </div>
+      <div class="duas">
+        <div class="campo">
+          <label for="email">E-mail de contato <span class="dica">Opcional</span></label>
+          <input type="email" id="email" name="E-mail" autocomplete="email">
+        </div>
+        <div class="campo">
+          <label for="instagram">Instagram</label>
+          <input type="text" id="instagram" name="Instagram" value="@ak2tarquitetura">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Domínio<small>O endereço do site, como ak2tarquitetura.com.br. Ele fica sempre no nome da AK2T.</small></legend>
+      <div class="campo">
+        <span class="rotulo" id="r-dominio">Vocês já têm um domínio?</span>
+        <div class="opcoes" role="radiogroup" aria-labelledby="r-dominio">
+          <label class="opcao"><input type="radio" name="Domínio" value="Ainda não. Quero ajuda para registrar"> Ainda não. Quero ajuda para registrar.</label>
+          <label class="opcao"><input type="radio" name="Domínio" value="Já temos"> Já temos.</label>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="dominio-qual">Qual domínio? Ou qual vocês preferem?</label>
+        <input type="text" id="dominio-qual" name="Domínio escolhido" placeholder="ak2tarquitetura.com.br">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. O escritório<small>Os textos da página Escritório.</small></legend>
+      <div class="campo">
+        <label for="sobre">Texto sobre a AK2T<span class="dica">Este é o texto da prévia. Pode reescrever do jeito de vocês.</span></label>
+        <textarea id="sobre" name="Texto sobre a AK2T" rows="7">Há 5 anos a AK2T descomplica a transformação de ambientes e dá significado a cada espaço que desenha. Reunimos arquitetura e engenharia civil no mesmo time, em Salvador e Alagoinhas, com projetos minimalistas feitos para a vida real.</textarea>
+      </div>
+      <div class="campo">
+        <label for="premio">Prêmio<span class="dica">Confirme o texto e, se quiserem, os anos em que ganharam.</span></label>
+        <textarea id="premio" name="Prêmio" rows="2">Duas vezes premiado como Melhor Escritório de Arquitetura de Alagoinhas</textarea>
+      </div>
+      <div class="campo">
+        <label for="equipe">Equipe: nome, cargo e registro profissional<span class="dica">O registro no CAU ou no CREA é opcional, mas passa confiança.</span></label>
+        <textarea id="equipe" name="Equipe">Tamara Rammos, arquiteta, CAU:
+Tycianne Vaz, engenheira civil, CREA:</textarea>
+      </div>
+      <div class="campo">
+        <label for="fotos-equipe">Link do Google Drive com as fotos da equipe</label>
+        <input type="url" id="fotos-equipe" name="Fotos da equipe (Drive)" placeholder="https://drive.google.com/...">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Serviços<small>Marquem o que entra no site.</small></legend>
+      <div class="campo">
+        <span class="rotulo" id="r-servicos">Serviços</span>
+        <div class="opcoes" role="group" aria-labelledby="r-servicos">
+          <label class="opcao"><input type="checkbox" name="Serviços" value="Projeto de interiores" checked> Projeto de interiores</label>
+          <label class="opcao"><input type="checkbox" name="Serviços" value="Projeto arquitetônico" checked> Projeto arquitetônico</label>
+          <label class="opcao"><input type="checkbox" name="Serviços" value="Consultoria" checked> Consultoria</label>
+          <label class="opcao"><input type="checkbox" name="Serviços" value="Reforma" checked> Reforma</label>
+        </div>
+      </div>
+      <div class="campo">
+        <span class="rotulo" id="r-publico">Para quem</span>
+        <div class="opcoes" role="group" aria-labelledby="r-publico">
+          <label class="opcao"><input type="checkbox" name="Públicos" value="Residências" checked> Residências</label>
+          <label class="opcao"><input type="checkbox" name="Públicos" value="Empresas" checked> Empresas</label>
+          <label class="opcao"><input type="checkbox" name="Públicos" value="Clínicas" checked> Clínicas</label>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="servicos-texto">Algo para mudar nas descrições ou outro serviço para incluir?<span class="dica">As descrições estão na prévia, na parte "Do projeto à reforma".</span></label>
+        <textarea id="servicos-texto" name="Ajustes nos serviços"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Projetos<small>A galeria é a parte mais importante do site. Sugiro de 6 a 9 projetos, com 3 a 6 fotos cada.</small></legend>
+      <div class="campo">
+        <label for="projetos">Lista dos projetos: nome, tipo e cidade<span class="dica">Um por linha. Exemplo: Apartamento Graça, residencial, Salvador.</span></label>
+        <textarea id="projetos" name="Projetos" rows="6"></textarea>
+      </div>
+      <div class="campo">
+        <label for="fotos-projetos">Link do Google Drive com as fotos<span class="dica">Uma pasta por projeto, com o mesmo nome da lista. Fotos em boa qualidade, sem marca d'água.</span></label>
+        <input type="url" id="fotos-projetos" name="Fotos dos projetos (Drive)" placeholder="https://drive.google.com/...">
+      </div>
+      <div class="campo">
+        <div class="opcoes">
+          <label class="opcao"><input type="checkbox" name="Autorização das fotos" value="Os clientes desses projetos autorizaram mostrar as fotos"> Os clientes desses projetos autorizaram mostrar as fotos.</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. Endereços e horários</legend>
+      <div class="campo">
+        <label for="salvador">Salvador<span class="dica">Confira o endereço e coloque o horário de atendimento.</span></label>
+        <textarea id="salvador" name="Salvador" rows="4">Cond. Barra Center, Av. Oceânica, 551, 1º andar, sala 106, Barra, Salvador, BA, 40170-010
+Horário:</textarea>
+      </div>
+      <div class="campo">
+        <label for="alagoinhas">Alagoinhas<span class="dica">Se o atendimento for presencial, coloque o endereço. Se for só por agendamento, escreva isso.</span></label>
+        <textarea id="alagoinhas" name="Alagoinhas"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. Depoimentos<small>Opcional. Relatos reais de clientes, com o nome e a autorização de cada um.</small></legend>
+      <div class="campo">
+        <label for="depoimentos">Depoimentos ou link com os prints</label>
+        <textarea id="depoimentos" name="Depoimentos"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>8. Visual<small>A prévia está em <a class="link" href="https://7jotadev.github.io/previas/ak2t-arquitetura/" target="_blank" rel="noopener">7jotadev.github.io/previas/ak2t-arquitetura</a>.</small></legend>
+      <div class="campo">
+        <span class="rotulo" id="r-visual">O que acharam do visual da prévia?</span>
+        <div class="opcoes" role="radiogroup" aria-labelledby="r-visual">
+          <label class="opcao"><input type="radio" name="Visual da prévia" value="Pode seguir assim"> Pode seguir assim.</label>
+          <label class="opcao"><input type="radio" name="Visual da prévia" value="Gostamos, com alguns ajustes"> Gostamos, com alguns ajustes.</label>
+          <label class="opcao"><input type="radio" name="Visual da prévia" value="Queremos mudar bastante coisa"> Queremos mudar bastante coisa.</label>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="ajustes">O que mudar? Sites de referência que vocês gostam?</label>
+        <textarea id="ajustes" name="Ajustes no visual"></textarea>
+      </div>
+      <div class="campo">
+        <label for="logo">Link com a logo original (PDF, AI, SVG ou PNG)<span class="dica">Redesenhei a logo a partir do Instagram. Com o arquivo original, ela fica idêntica.</span></label>
+        <input type="url" id="logo" name="Logo original (link)" placeholder="https://drive.google.com/...">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>9. Algo mais?</legend>
+      <div class="campo">
+        <label for="obs">Dúvidas, ideias ou qualquer coisa que eu deva saber</label>
+        <textarea id="obs" name="Observações"></textarea>
+      </div>
+    </fieldset>
+
+    <section class="enviar" aria-labelledby="titulo-enviar">
+      <h2 id="titulo-enviar">Enviar as respostas</h2>
+      <p>O botão abre o WhatsApp com tudo escrito. É só tocar em enviar lá. Se o WhatsApp não abrir, copie as respostas e cole numa conversa comigo.</p>
+      <div class="botoes">
+        <button type="submit" class="principal">Enviar pelo WhatsApp</button>
+        <button type="button" class="secundario" id="copiar">Copiar respostas</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+  </form>
+</main>
+
+<footer class="rodape">Formulário de <a href="https://7jotadev.github.io/">João Abdon</a>, desenvolvedor web em Salvador (BA).</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('briefing');
+  var status=document.getElementById('status');
+  var CHAVE='briefing-ak2t-v1';
+  var NUMERO='5571982173039';
+
+  // guarda o rascunho neste aparelho
+  function salvar(){
+    try{
+      var dados={};
+      form.querySelectorAll('input,textarea').forEach(function(el,i){
+        var k=(el.id||el.name)+'#'+i;
+        dados[k]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value;
+      });
+      localStorage.setItem(CHAVE,JSON.stringify(dados));
+    }catch(e){}
+  }
+  function restaurar(){
+    try{
+      var dados=JSON.parse(localStorage.getItem(CHAVE)||'null'); if(!dados) return;
+      form.querySelectorAll('input,textarea').forEach(function(el,i){
+        var k=(el.id||el.name)+'#'+i; if(!(k in dados)) return;
+        if(el.type==='checkbox'||el.type==='radio') el.checked=dados[k]; else el.value=dados[k];
+      });
+    }catch(e){}
+  }
+  restaurar();
+  form.addEventListener('input',salvar);
+  form.addEventListener('change',salvar);
+
+  function montarTexto(){
+    var linhas=['*Briefing do site da AK2T Arquitetura*',''];
+    form.querySelectorAll('fieldset').forEach(function(fs){
+      var titulo=fs.querySelector('legend').firstChild.textContent.trim();
+      var bloco=[], vistos={};
+      fs.querySelectorAll('input,textarea').forEach(function(el){
+        var nome=el.name; if(!nome) return;
+        if(el.type==='checkbox'||el.type==='radio'){
+          if(vistos[nome]) return; vistos[nome]=true;
+          var marcados=[].map.call(fs.querySelectorAll('input[name="'+nome+'"]:checked'),function(x){return x.value});
+          if(marcados.length) bloco.push('_'+nome+':_ '+marcados.join(', '));
+        }else{
+          var v=el.value.trim(); if(v) bloco.push('_'+nome+':_ '+(v.indexOf('\n')>-1?'\n'+v:v));
+        }
+      });
+      if(bloco.length){ linhas.push('*'+titulo+'*'); linhas=linhas.concat(bloco); linhas.push(''); }
+    });
+    return linhas.join('\n').trim();
+  }
+
+  function validar(){
+    var ok=true, primeiro=null;
+    form.querySelectorAll('[data-obrigatorio]').forEach(function(c){
+      var el=c.querySelector('input,textarea');
+      var vazio=!el.value.trim() || (el.type==='tel' && el.value.replace(/\D/g,'').length<10);
+      c.classList.toggle('invalido',vazio);
+      el.setAttribute('aria-invalid',vazio?'true':'false');
+      if(vazio){ ok=false; if(!primeiro) primeiro=el; }
+    });
+    if(primeiro) primeiro.focus();
+    return ok;
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!validar()){ status.textContent='Faltam dois dados no começo: o seu nome e o WhatsApp do site.'; return; }
+    var url='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(montarTexto());
+    status.textContent='Abrindo o WhatsApp...';
+    window.open(url,'_blank','noopener');
+  });
+
+  document.getElementById('copiar').addEventListener('click',function(){
+    var texto=montarTexto();
+    function pronto(){ status.textContent='Respostas copiadas. Cole numa conversa comigo no WhatsApp.'; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texto).then(pronto,function(){ fallback(texto); pronto(); });
+    }else{ fallback(texto); pronto(); }
+  });
+  function fallback(t){
+    var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0';
+    document.body.appendChild(a); a.select(); try{document.execCommand('copy')}catch(e){} document.body.removeChild(a);
+  }
+})();
+</script>
+</body>
+</html>
