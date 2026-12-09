@@ -17,6 +17,7 @@
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
+<script>(function(){try{var q=new URLSearchParams(location.search);var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var v=sessionStorage.getItem('abertura-vista')==='1';if(q.has('abertura')||(!r&&!v)){document.documentElement.classList.add('com-abertura','abertura-rodando');}}catch(e){}})();</script>
 <style>
   @font-face { font-family: "Anton"; src: url("fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Archivo"; src: url("fonts/archivo-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -602,9 +603,90 @@
     .cartao { transform: none; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
+
+  /* ---------- abertura ---------- */
+  html { scrollbar-gutter: stable; }
+  .abertura { display: none; }
+  .com-abertura .abertura { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+  .abertura-rodando body { overflow: hidden; }
+  .abertura .ab-fundo { position: absolute; inset: 0; background: var(--fundo); }
+  .abertura-pular {
+    position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 10; min-height: 44px; padding: 0 1.1rem; cursor: pointer;
+    font: 600 .75rem/1 var(--texto); text-transform: uppercase; letter-spacing: .12em; color: var(--cinza);
+    background: rgba(8, 6, 12, .55); border: 1px solid var(--linha); border-radius: 999px; transition: color .2s, border-color .2s;
+  }
+  .abertura-pular:hover { color: var(--nevoa); border-color: var(--roxo-vivo); }
+  .abertura.saindo { opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+  .abertura.saindo .abertura-pular { visibility: hidden; }
+  .ab-medindo .hero, .ab-medindo .hero * { transform: none !important; transition: none !important; }
+
+  .ab-banco .ab-palco { position: absolute; inset: 0; display: grid; place-items: center; }
+  .ab-banco .ab-tabela, .ab-banco .ab-codigo { grid-area: 1 / 1; }
+  .ab-tabela {
+    width: min(42rem, 88vw); background: var(--noite); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden;
+    font: 500 clamp(.8rem, 2.9vw, 1.1rem)/1 "JetBrains Mono", ui-monospace, monospace; color: var(--nevoa);
+    box-shadow: 0 30px 60px -30px rgba(124, 58, 237, .45);
+    opacity: 0; animation: ab-tab-entra .3s cubic-bezier(.2, .8, .2, 1) forwards, ab-tab-sai .25s ease .95s forwards;
+  }
+  .ab-tab-topo { display: flex; align-items: center; gap: .6rem; padding: .9rem 1.1rem; border-bottom: 1px solid var(--linha); color: var(--lilas); }
+  .ab-pontinho { width: .55rem; height: .55rem; border-radius: 50%; background: var(--roxo-vivo); box-shadow: 0 0 12px var(--roxo-vivo); }
+  .ab-linha { display: grid; grid-template-columns: 2.5em 1fr 6.5em; gap: .5rem; padding: .8rem 1.1rem; border-bottom: 1px solid rgba(44, 33, 65, .6); }
+  .ab-linha:last-child { border-bottom: 0; }
+  .ab-linha.ab-cab { color: var(--cinza); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; }
+  .ab-linha:not(.ab-cab) { opacity: 0; transform: translateX(-10px); animation: ab-linha-entra .25s ease-out calc(.2s + var(--i) * .13s) forwards; }
+  .ab-ok { color: #6ee7a8; }
+  .ab-breve { color: var(--lilas); }
+  .ab-codigo {
+    margin: 0; padding: 1.4rem 1.6rem; width: min(42rem, 88vw); background: var(--noite); border: 1px solid var(--linha); border-radius: 14px;
+    font: 500 clamp(.66rem, 2.5vw, 1.1rem)/1.9 "JetBrains Mono", ui-monospace, monospace; color: var(--nevoa); white-space: pre;
+    opacity: 0; animation: ab-cod-entra .15s ease 1s forwards, ab-cod-sai .2s ease 1.85s forwards;
+  }
+  .ab-codigo b { color: var(--roxo-vivo); font-weight: 500; }
+  .ab-codigo i { color: #6ee7a8; font-style: normal; }
+  .ab-l1, .ab-l2 { display: inline-block; vertical-align: bottom; clip-path: inset(0 100% 0 0); }
+  .ab-l1 { animation: ab-digitar .45s steps(43) 1.05s forwards; }
+  .ab-l2 { animation: ab-digitar .25s steps(23) 1.5s forwards; }
+  .ab-cursor { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; margin-left: .1em; background: var(--lilas); opacity: 0; animation: ab-piscar .2s steps(1) 1.75s 1; }
+  .ab-bloco {
+    position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform-origin: 0 0;
+    border: 1px solid rgba(201, 167, 255, .65); background: rgba(124, 58, 237, .18); border-radius: var(--r);
+    box-shadow: 0 0 18px rgba(168, 85, 247, .25); opacity: 0;
+    animation: ab-montar .6s cubic-bezier(.7, 0, .2, 1) calc(1.8s + var(--i) * .025s) both;
+  }
+  @keyframes ab-tab-entra { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes ab-tab-sai { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.96); filter: blur(3px); } }
+  @keyframes ab-linha-entra { to { opacity: 1; transform: none; } }
+  @keyframes ab-cod-entra { to { opacity: 1; } }
+  @keyframes ab-cod-sai { from { opacity: 1; } to { opacity: 0; transform: scale(.98); } }
+  @keyframes ab-digitar { to { clip-path: inset(0 0 0 0); } }
+  @keyframes ab-piscar { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes ab-montar {
+    0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy)); }
+    25% { opacity: 1; }
+    100% { opacity: 1; transform: none; }
+  }
+
+  .com-abertura .vitrine { opacity: 1; transform: none; transition: none; }
 </style>
 </head>
 <body>
+<div id="abertura" class="abertura ab-banco">
+  <div class="ab-fundo"></div>
+  <div class="ab-palco" aria-hidden="true">
+    <div class="ab-tabela">
+      <div class="ab-tab-topo"><span class="ab-pontinho"></span>projetos</div>
+      <div class="ab-linha ab-cab"><span>id</span><span>nome</span><span>status</span></div>
+      <div class="ab-linha" style="--i:0"><span>1</span><span>valeria-runners</span><span class="ab-ok">no ar</span></div>
+      <div class="ab-linha" style="--i:1"><span>2</span><span>catalogflow</span><span class="ab-ok">no ar</span></div>
+      <div class="ab-linha" style="--i:2"><span>3</span><span>seu-site</span><span class="ab-breve">em breve</span></div>
+    </div>
+    <pre class="ab-codigo"><span class="ab-l1"><b>const</b> projetos = <b>await</b> db.query(<i>'projetos'</i>)</span>
+<span class="ab-l2">site.publicar(projetos)</span><span class="ab-cursor"></span></pre>
+  </div>
+  <div class="ab-blocos" aria-hidden="true"></div>
+  <button class="abertura-pular" type="button">Pular abertura</button>
+</div>
+
 <a class="pular-para" href="#conteudo">Pular para o conteúdo</a>
 <div class="luz" aria-hidden="true"></div>
 
@@ -1094,10 +1176,103 @@
   </div>
 </footer>
 
+
+<script>
+(function () {
+  var raiz = document.documentElement, el = document.getElementById('abertura');
+  if (!el) return;
+  if (!raiz.classList.contains('com-abertura')) { el.remove(); return; }
+  try { sessionStorage.setItem('abertura-vista', '1'); } catch (e) {}
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  var gravar = new URLSearchParams(location.search).has('gravar');
+  var liberado = false, acabou = false;
+  function liberar() {
+    if (liberado) return;
+    liberado = true;
+    raiz.classList.remove('abertura-rodando');
+    document.dispatchEvent(new Event('abertura-fim'));
+  }
+  function fim() {
+    if (acabou) return;
+    acabou = true;
+    liberar();
+    el.setAttribute('aria-hidden', 'true');
+    el.inert = true;
+    el.classList.add('saindo');
+    if (!gravar) setTimeout(function () { el.remove(); raiz.classList.remove('com-abertura'); }, 500);
+  }
+  window.__aberturaFim = fim;
+  window.__aberturaLiberar = liberar;
+  el.querySelector('.abertura-pular').addEventListener('click', fim);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fim(); });
+
+  // mede um elemento do site sem os deslocamentos da entrada do topo
+  function medir(seletor, todos) {
+    raiz.classList.add('ab-medindo');
+    var lista = todos ? [].slice.call(document.querySelectorAll(seletor)) : [document.querySelector(seletor)];
+    var res = lista.filter(Boolean).map(function (e) { var r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+    raiz.classList.remove('ab-medindo');
+    return todos ? res : res[0];
+  }
+
+  // os blocos saem do meio da tela e pousam onde estão os elementos de verdade
+  var alvos = [
+    ['.cabecalho .logo', 8], ['.cabecalho .nome', 4], ['.hero .rotulo', 3],
+    ['.hero h1 .linha > span', 4, true], ['.hero .apoio', 4], ['.hero .selo', 999],
+    ['.hero .acoes a', 999, true], ['.vitrine .notebook', 12], ['.vitrine .celular', 18]
+  ];
+  var caixa = el.querySelector('.ab-blocos'), blocos = [];
+  function medirTudo() {
+    raiz.classList.add('ab-medindo');
+    var res = [];
+    alvos.forEach(function (a) {
+      [].slice.call(document.querySelectorAll(a[0])).slice(0, a[2] ? 9 : 1).forEach(function (e) {
+        var r = e.getBoundingClientRect();
+        res.push({ x: r.left, y: r.top, w: r.width, h: r.height, raio: a[1] });
+      });
+    });
+    raiz.classList.remove('ab-medindo');
+    return res.filter(function (r) { return r.w > 0 && r.y < window.innerHeight; });
+  }
+  medirTudo().forEach(function (r) {
+    var b = document.createElement('div');
+    b.className = 'ab-bloco';
+    b.style.setProperty('--r', r.raio + 'px');
+    caixa.appendChild(b);
+    blocos.push(b);
+  });
+  function posicionar() {
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    medirTudo().forEach(function (r, i) {
+      var b = blocos[i];
+      if (!b) return;
+      var x0 = cx - 150 + (i * 37) % 120, y0 = cy - 40 + (i % 6) * 15, w0 = 70 + (i * 53) % 170, h0 = 9;
+      b.style.setProperty('--i', i);
+      b.style.setProperty('--x', r.x + 'px');
+      b.style.setProperty('--y', r.y + 'px');
+      b.style.setProperty('--w', r.w + 'px');
+      b.style.setProperty('--h', r.h + 'px');
+      b.style.setProperty('--dx', (x0 - r.x) + 'px');
+      b.style.setProperty('--dy', (y0 - r.y) + 'px');
+      b.style.setProperty('--sx', (w0 / r.w).toFixed(4));
+      b.style.setProperty('--sy', (h0 / r.h).toFixed(4));
+    });
+  }
+  posicionar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(posicionar);
+
+  if (!gravar) { setTimeout(liberar, 2350); setTimeout(fim, 2450); }
+})();
+</script>
+
 <script>
 (function () {
   // entrada do topo
-  requestAnimationFrame(function () { document.body.classList.add('pronto'); });
+  // com a abertura, a entrada do topo espera ela terminar
+  function marcarPronto() { requestAnimationFrame(function () { document.body.classList.add('pronto'); }); }
+  if (document.documentElement.classList.contains('abertura-rodando')) document.addEventListener('abertura-fim', marcarPronto, { once: true });
+  else marcarPronto();
 
   // barra superior: vira cápsula ao rolar e mostra o quanto da página já foi lido
   var barra = document.querySelector('.cabecalho');
